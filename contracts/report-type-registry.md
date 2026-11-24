@@ -17,7 +17,7 @@
 | report_type | queue-daemon | fip-llm 플러그인 | fip-llm 분석 | webserver view | webserver xlsx | 비고 |
 |---|---|---|---|---|---|---|
 | basket | ● | ● | 건너뜀 | ● | ● | Ali 깨우기 대기 제외 목록 |
-| calendar | ● | ● | 건너뜀 | ● | ● | 〃 |
+| calendar | ● | ● | 질문 있음 | ● | ● | fip-llm `c13c108`(11-09)에서 Ali 깨우기 추가. 제외 목록에서 뺌(11-12) — 리포트 빌더/Ali 깨우기 대상 |
 | cdh | ● | ● | 질문 있음 | ● | ● | (제외 목록에 없음 — 리포트 빌더/Ali 깨우기 대상) |
 | cons_monitor | ● | – | – | – | – | queue-daemon 전용 |
 | duplicate_purchase | ● (+`_parameter`) | ● | 질문 있음 | ● | ● | parameter_req 사용 |
@@ -36,7 +36,7 @@
 | psm | ● | ● | 질문 있음 | ● | ● | |
 | pvc | ● | ● | 질문 있음 | ● | ● | |
 | repeat | ● | ● | 질문 있음 | ● | ● | |
-| sales_comparison | ● | ● | 질문 있음 | ● | ● | period 설정 대상 |
+| sales_comparison | ● | ● | 질문 있음 | ● | ● | period 설정 대상. **Ali 대화 리포트 빌더 생성 제외**(2026-11-12) — 웹 화면 직접 생성만 가능, Ali 깨우기 대기 목록과는 별개 |
 | sales_decompose | ● (+`_parameter`) | ● | 질문 있음 | ● | ● | parameter_req 사용 |
 | sales_trend | ● | ● | 질문 있음 | ● | ● | period 설정 대상 (members는 `monthly`로 고정) |
 | time | ● | ● | 건너뜀 | ● | ● | Ali 깨우기 대기 제외 목록 |
@@ -44,17 +44,18 @@
 | volume_portfolio | ● | ● | 건너뜀 | ● | ● | Ali 깨우기 대기 제외 목록 |
 | test_1 | ● | – | – | – | – | 테스트 스크립트. status 설정 호출 없음 |
 
-## nielsen (지원 7종)
+## nielsen (지원 7종 + 개발 중 1종)
 
 | report_type | queue-daemon | fip-llm 플러그인 | fip-llm 분석 | webserver 닐슨 분기 위치 |
 |---|---|---|---|---|
-| calendar | ● | ● | 건너뜀 | `report_view__calendar.php` 47~55, 104~110 (`insertParameterNielsen`); `report_xlsx__calendar.php` 22~42 |
+| calendar | ● | ● | 질문 있음 | `report_view__calendar.php` 47~55, 104~110 (`insertParameterNielsen`); `report_xlsx__calendar.php` 22~42 |
 | major_idx | ● | ● | 질문 있음 | `report_xlsx__major_idx.php` 22~39 |
 | pareto | ● | ● | 질문 있음 | `report_xlsx__pareto.php` 22~135 |
 | price_trend | ● | ● | 질문 있음 | **분기 코드를 찾지 못함** (공통 경로 가능성, 확인 필요) |
 | sales_comparison | ● | ● | 질문 있음 | `report_xlsx__sales_comparison.php` 22~29 |
 | sales_trend | ● | ● | 질문 있음 | `report_xlsx__sales_trend.php` 62~67 (고객 수 시트 제외) |
 | user_define_trend | ● | ● | 질문 있음 | `report_xlsx__user_define_trend.php` 18~23 (`cst_cnt_gap` 제외) |
+| distribution (취급률 분석, **개발 중** 2026-11-16~) | ● (`asm_distribution.py`, 커밋 5c46e0f) | ● (fip-llm 커밋 반영, LLM 종단 실행 미검증) | 질문 있음(Step1~8, gpt-6-luna) | ● (webserver a01d9fb, c9f6313) — 계약 `dm-distribution-ns.md`. nielsen 전용(members 없음), `dm_distribution_ns_01~05`. fip-llm-qa(2026-11-16, 미커밋): 대화 빌더 지원 — `nielsen_report_rules.py` '취급률 분석'(period two, 지역 `XXXX`), `nielsen_report_params.py` `apply_distribution_rules`(계약 9·10·m02·m12 사전 보정), `nielsen_report_setting_builder.py` `checkDistributionSetting`, 가이드 `ali_report_prompt_nielsen.py`, 이름 등록 `ali_prompt_manager.py`·`include/utils.py`. Ali 깨우기 대기 대상(제외 목록에 넣지 않음). 마켓 관심그룹은 단품·브랜드 1개 필터를 빌더가 못 만들어 현재 구성 실패 |
 
 - 닐슨은 별도 view 파일이 없고 members 파일이 `is_nielsen` / `data_type`으로 분기한다. 그 밖의 닐슨 분기: `llm_analysis.php` 1290(종합분석 data_type), 1370~1415(기간 집계), 1948~1955(\[닐슨\] 배지), 3496(llm_schedule INSERT).
 - 닐슨 설정은 channel이 아니라 **market / region**으로 조회하며 `_ns` 접미사 함수·스키마(`source_data_ns`, `data_mart_ns`, `temp_ns`)를 쓴다.
@@ -91,7 +92,7 @@
 - `include/utils.py` 668~705행: fip-llm의 `full_name`과 같은 성격의 딕셔너리.
 - `ali_prompt_manager.py` 612, 861, 1005, 1012행: 유형별 프롬프트.
 - `ali_report_builder_prompt_manager.py`, `report_setting*.py`, 닐슨이면 `nielsen_*`.
-- **Ali 깨우기를 기다리지 않는 유형**이면 아래 5곳의 목록(`volume_portfolio, time, product_association, calendar, basket`)을 모두 갱신한다.
+- **Ali 깨우기를 기다리지 않는 유형**이면 아래 목록(현재 `volume_portfolio, time, product_association, basket`, 줄 번호는 10-29 기준이며 11-10 이후 `fip_mysql_manager.py`는 상수 `NO_ALI_WAKEUP_REPORT_TYPES`로 통합)을 모두 갱신한다.
   1. `channel/mysql/fip_mysql_manager.py` ~289행 (`getCompleteReportByAliQa`)
   2. `channel/mysql/fip_mysql_manager.py` ~391행 (`getCompleteAliWakeupByAliQa`)
   3. `ali_report_builder_daemon.py` 130행 (`hasAliWakeupScript`)

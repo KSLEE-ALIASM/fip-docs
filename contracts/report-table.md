@@ -29,6 +29,8 @@
 -1 취소 (webserver). queue-daemon은 -1인 행을 99로 덮어쓰지 않는다 (AND status <> -1)
 ```
 
+> 취소(`-1`) 동작의 상세 계약(대상 판정, 대화 취소, 가드)은 `cancel-flow.md`를 따른다.
+
 ## 건드리면 안 되는 값 (변경 시 영향 프로젝트)
 
 - **status 값 0/1/2/99/-1**: queue-daemon, webserver, fip-llm-qa(`getIncompleteReportByAliQa`가 `sum(status)`로 완료 판정)가 모두 해석한다. 새 값을 추가하면 세 곳 모두 확인한다.
