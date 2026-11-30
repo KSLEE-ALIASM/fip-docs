@@ -13,7 +13,7 @@ DB가 둘이다: `lpoint`(데이터마트, report 등)와 `lpoint_llm`(분석/QA
 | `inject_context` | webserver | 프롬프트에 주입할 사용자 맥락 |
 | `by_ali_qa, llm_conversation_seq, build_report_chat_id` | fip-llm-qa | Ali QA 리포트 빌더로 만든 리포트 추적 |
 | `ready_for_qa` | **fip-llm** (`updateLLMScheduleReadyForQa`, 벡터DB 적재 완료) | fip-llm-qa가 읽어서 QA 시작 가능 판단 |
-| `rtime` | webserver | `my_folder_report.php:726`이 기존 스케줄을 복제 INSERT. 복사하는 컬럼은 `report_id, user_id, status, report_type, rtime`뿐이며 **`data_type`, `schedule_type`, `inject_context`는 복사하지 않는다** |
+| `rtime` | webserver | `my_folder_report.php:726`이 기존 스케줄을 복제 INSERT(`copyLlmAnalysisData`). 복사하는 컬럼은 `report_id, user_id, status, report_type, rtime` + **`data_type`, `schedule_type`(2026-11-30부터 원본 행 값을 그대로 복사, 해당 열이 있는 DB만 — webserver `ca293411`)**. **`inject_context`, `ready_for_qa`, `by_ali_qa` 등은 복사하지 않아** 열 기본값이 들어간다. 실제 DB 시험(원본 닐슨 15485 → `nielsen`, 멤버스 15497 → `members`, `schedule_type` 원본과 동일)은 통과했다 |
 
 - fip-llm 폴링: `SELECT * FROM llm_schedule WHERE status = 0 AND schedule_type = %s ORDER BY seq`
 - `INSERT IGNORE`를 쓰므로 `(report_id 등)` 유니크 키가 있다. 유니크 키 구성은 확인 필요.
