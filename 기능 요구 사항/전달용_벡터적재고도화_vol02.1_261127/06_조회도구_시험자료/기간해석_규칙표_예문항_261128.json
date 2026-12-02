@@ -1,0 +1,5012 @@
+{
+ "note": "설계안 5-2 '기간 해석 규칙 표'(정본)의 예 칸을 시험 문항으로 옮긴 것(11-28, 23차 검토 뒤 — 규칙 번호 PP1 · PP2 · PR1 ~ PR18). 리포트 M = 멤버스 월간(데이터 2025-09-01 ~ 2026-08-31), W = 닐슨 주간(2025-09-29 ~ 2026-09-27), D = 멤버스 일간(2025-09-01 ~ 2026-08-31). expected_options = 이번 질문 규칙 후보의 선택지 목록(각 선택지 = [단위, 시작, 끝] 기간 목록, 범위 밖 기간 포함 — 범위 거르기 전). 앞 질문을 읽은 후보(앞 질문 판정용)는 비교하지 않음. expected_groups = 같은 후보를 묶음(질문의 한 표현)별로 나눈 것 — 묶음마다 선택지 목록, 첫 선택지는 PR2 질문 연도 문맥 순서의 첫째(PR11 · PR12 계산 바탕 · 60개 상한 자르기에 씀). 구현한 후보 만들기(LLM 끔)를 이 문항으로 돌려 선택지가 모두 같아야 함(시험 6 — 비교는 묶음 · 선택지 순서를 보지 않는 집합 비교, 첫 선택지는 expected_groups 로 따로 확인). 빈 목록 = 후보 없음. expected = 묶음마다 첫 선택지(질문 연도 문맥 순서 — 없으면 가장 최근 해)를 모은 것 — LLM 보충 측정의 정답(모두 담아야 맞음). '5월까지 누적'(시작 없는 열린 범위) · '어제는?'(앞 질문 뒤 단독)은 애매라 expected 를 비움(LLM 이 내면 오탐으로 셈). 규칙 후보가 없는데 expected 가 있는 문항(LLM_EXPECTED — '3월 1 ~ 2주차' · '1, 3, 5월' · 'TOP 10, 9월' · '재작년 하반기'(범위 밖) · '4월부터 6월 말까지' · '10주차부터' · '지난달 말' · 'W10~W12' · '지난달 말일' 등, 수는 note_count 칸)은 규칙이 일부러 비우고 LLM 이 메울 꼴. 예 문항 expected 는 시제품 출력에서 만든 값이라 규칙 정답률의 근거가 아님(규칙 정답률은 규칙을 보지 않은 출제 372문항으로 잼). 단위 칸은 이름표라 비교하지 않음(시작 · 끝만). 표와 다르면 표가 정본 — 표를 고치면 이 파일도 함께.",
+ "note_count": 14,
+ "cases": [
+  {
+   "id": "T01",
+   "rule": "PP1",
+   "report": "M",
+   "question": "5월 출시 신제품 성과",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T02",
+   "rule": "PP1",
+   "report": "M",
+   "question": "3월 15일 출시 제품 판매",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T03",
+   "rule": "PP2",
+   "report": "M",
+   "question": "리뉴얼 직전 3개월 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T04",
+   "rule": "PP2",
+   "report": "M",
+   "question": "출시 후 1년간 판매액",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T05",
+   "rule": "PP2",
+   "report": "M",
+   "question": "행사 상품 3개월 매출 추이",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T06",
+   "rule": "PP2",
+   "report": "W",
+   "question": "프로모션 2주차 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T07",
+   "rule": "PP2",
+   "report": "W",
+   "question": "2026년 프로모션 2주차 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T08",
+   "rule": "PP2",
+   "report": "W",
+   "question": "추석 전 주 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T09",
+   "rule": "PR1",
+   "report": "M",
+   "question": "2026년 3월 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-03-01",
+       "2026-03-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-03-01",
+      "2026-03-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ]
+  },
+  {
+   "id": "T10",
+   "rule": "PR1",
+   "report": "M",
+   "question": "올해 상반기 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-01-01",
+       "2026-06-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "H",
+      "2026-01-01",
+      "2026-06-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-01-01",
+     "2026-06-30"
+    ]
+   ]
+  },
+  {
+   "id": "T11",
+   "rule": "PR2",
+   "report": "M",
+   "question": "3월과 4월 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-03-01",
+       "2026-03-31"
+      ],
+      [
+       "M",
+       "2026-04-01",
+       "2026-04-30"
+      ]
+     ],
+     [
+      [
+       "M",
+       "2025-03-01",
+       "2025-03-31"
+      ],
+      [
+       "M",
+       "2025-04-01",
+       "2025-04-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-03-01",
+      "2026-03-31"
+     ],
+     [
+      "M",
+      "2026-04-01",
+      "2026-04-30"
+     ]
+    ],
+    [
+     [
+      "M",
+      "2025-03-01",
+      "2025-03-31"
+     ],
+     [
+      "M",
+      "2025-04-01",
+      "2025-04-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ],
+    [
+     "M",
+     "2026-04-01",
+     "2026-04-30"
+    ]
+   ]
+  },
+  {
+   "id": "T12",
+   "rule": "PR2",
+   "report": "W",
+   "question": "3월 15일 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2026-03-09",
+       "2026-03-15"
+      ]
+     ],
+     [
+      [
+       "W",
+       "2025-03-10",
+       "2025-03-16"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2026-03-09",
+      "2026-03-15"
+     ]
+    ],
+    [
+     [
+      "W",
+      "2025-03-10",
+      "2025-03-16"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2026-03-09",
+     "2026-03-15"
+    ]
+   ]
+  },
+  {
+   "id": "T13",
+   "rule": "PR2",
+   "report": "M",
+   "question": "3월 초 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "D",
+       "2026-03-01",
+       "2026-03-10"
+      ]
+     ],
+     [
+      [
+       "D",
+       "2025-03-01",
+       "2025-03-10"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "D",
+      "2026-03-01",
+      "2026-03-10"
+     ]
+    ],
+    [
+     [
+      "D",
+      "2025-03-01",
+      "2025-03-10"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "D",
+     "2026-03-01",
+     "2026-03-10"
+    ]
+   ]
+  },
+  {
+   "id": "T14",
+   "rule": "PR3",
+   "report": "W",
+   "question": "2026년 10주차 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2026-03-02",
+       "2026-03-08"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2026-03-02",
+      "2026-03-08"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2026-03-02",
+     "2026-03-08"
+    ]
+   ]
+  },
+  {
+   "id": "T15",
+   "rule": "PR3",
+   "report": "W",
+   "question": "입고 후 2~3주 판매",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T16",
+   "rule": "PR3",
+   "report": "W",
+   "question": "3월 1~2주차 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": [
+    [
+     "W",
+     "2026-03-02",
+     "2026-03-15"
+    ]
+   ]
+  },
+  {
+   "id": "T17",
+   "rule": "PR4",
+   "report": "M",
+   "question": "2026.03 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-03-01",
+       "2026-03-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-03-01",
+      "2026-03-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ]
+  },
+  {
+   "id": "T18",
+   "rule": "PR4",
+   "report": "W",
+   "question": "Q10 크림 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T19",
+   "rule": "PR4",
+   "report": "M",
+   "question": "매장의 2/3 이상 취급",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T20",
+   "rule": "PR5",
+   "report": "W",
+   "question": "최근 3개월 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2026-06-29",
+       "2026-09-27"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2026-06-29",
+      "2026-09-27"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2026-06-29",
+     "2026-09-27"
+    ]
+   ]
+  },
+  {
+   "id": "T21",
+   "rule": "PR5",
+   "report": "W",
+   "question": "최근 1년 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2025-09-29",
+       "2026-09-27"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2025-09-29",
+      "2026-09-27"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2025-09-29",
+     "2026-09-27"
+    ]
+   ]
+  },
+  {
+   "id": "T22",
+   "rule": "PR5",
+   "report": "M",
+   "question": "최근 2분기 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "Q",
+       "2026-01-01",
+       "2026-06-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "Q",
+      "2026-01-01",
+      "2026-06-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "Q",
+     "2026-01-01",
+     "2026-06-30"
+    ]
+   ]
+  },
+  {
+   "id": "T23",
+   "rule": "PR6",
+   "report": "M",
+   "question": "이번 달 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-08-01",
+       "2026-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-08-01",
+      "2026-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T24",
+   "rule": "PR7",
+   "report": "M",
+   "question": "지난달 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-07-01",
+       "2026-07-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-07-01",
+      "2026-07-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ]
+  },
+  {
+   "id": "T25",
+   "rule": "PR7",
+   "report": "W",
+   "question": "저번 주 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2026-09-14",
+       "2026-09-20"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2026-09-14",
+      "2026-09-20"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2026-09-14",
+     "2026-09-20"
+    ]
+   ]
+  },
+  {
+   "id": "T26",
+   "rule": "PR8",
+   "report": "M",
+   "question": "지지난달 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-06-01",
+       "2026-06-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-06-01",
+      "2026-06-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-06-01",
+     "2026-06-30"
+    ]
+   ]
+  },
+  {
+   "id": "T27",
+   "rule": "PR8",
+   "report": "W",
+   "question": "전전주 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2026-09-07",
+       "2026-09-13"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2026-09-07",
+      "2026-09-13"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2026-09-07",
+     "2026-09-13"
+    ]
+   ]
+  },
+  {
+   "id": "T28",
+   "rule": "PR8",
+   "report": "M",
+   "question": "재작년 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "Y",
+       "2024-01-01",
+       "2024-12-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "Y",
+      "2024-01-01",
+      "2024-12-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "Y",
+     "2024-01-01",
+     "2024-12-31"
+    ]
+   ]
+  },
+  {
+   "id": "T29",
+   "rule": "PR9",
+   "report": "M",
+   "question": "전월 매출 실적",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-07-01",
+       "2026-07-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-07-01",
+      "2026-07-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ]
+  },
+  {
+   "id": "T30",
+   "rule": "PR9",
+   "report": "M",
+   "question": "5월 매출 전월 대비",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-05-01",
+       "2026-05-31"
+      ]
+     ],
+     [
+      [
+       "M",
+       "2025-05-01",
+       "2025-05-31"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "M",
+       "2026-04-01",
+       "2026-04-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-05-01",
+      "2026-05-31"
+     ]
+    ],
+    [
+     [
+      "M",
+      "2025-05-01",
+      "2025-05-31"
+     ]
+    ],
+    [
+     [
+      "M",
+      "2026-04-01",
+      "2026-04-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-05-01",
+     "2026-05-31"
+    ],
+    [
+     "M",
+     "2026-04-01",
+     "2026-04-30"
+    ]
+   ]
+  },
+  {
+   "id": "T31",
+   "rule": "PR9",
+   "report": "W",
+   "question": "전주 매장 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T32",
+   "rule": "PR9",
+   "report": "M",
+   "question": "사전 주문 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T33",
+   "rule": "PR10",
+   "report": "M",
+   "question": "전월 대비 증감",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-08-01",
+       "2026-08-31"
+      ],
+      [
+       "M",
+       "2026-07-01",
+       "2026-07-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-08-01",
+      "2026-08-31"
+     ],
+     [
+      "M",
+      "2026-07-01",
+      "2026-07-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ]
+  },
+  {
+   "id": "T34",
+   "rule": "PR10",
+   "report": "M",
+   "question": "전월 실적 대비 증감률",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-08-01",
+       "2026-08-31"
+      ],
+      [
+       "M",
+       "2026-07-01",
+       "2026-07-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-08-01",
+      "2026-08-31"
+     ],
+     [
+      "M",
+      "2026-07-01",
+      "2026-07-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ]
+  },
+  {
+   "id": "T35",
+   "rule": "PR10",
+   "report": "M",
+   "question": "이번 달 지난달 대비 증감",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-08-01",
+       "2026-08-31"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "M",
+       "2026-08-01",
+       "2026-08-31"
+      ],
+      [
+       "M",
+       "2026-07-01",
+       "2026-07-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-08-01",
+      "2026-08-31"
+     ]
+    ],
+    [
+     [
+      "M",
+      "2026-08-01",
+      "2026-08-31"
+     ],
+     [
+      "M",
+      "2026-07-01",
+      "2026-07-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ]
+  },
+  {
+   "id": "T36",
+   "rule": "PR10",
+   "report": "W",
+   "question": "전주비 판매량",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2026-09-21",
+       "2026-09-27"
+      ],
+      [
+       "W",
+       "2026-09-14",
+       "2026-09-20"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2026-09-21",
+      "2026-09-27"
+     ],
+     [
+      "W",
+      "2026-09-14",
+      "2026-09-20"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2026-09-21",
+     "2026-09-27"
+    ],
+    [
+     "W",
+     "2026-09-14",
+     "2026-09-20"
+    ]
+   ]
+  },
+  {
+   "id": "T37",
+   "rule": "PR10",
+   "report": "M",
+   "question": "MoM 증감",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-08-01",
+       "2026-08-31"
+      ],
+      [
+       "M",
+       "2026-07-01",
+       "2026-07-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-08-01",
+      "2026-08-31"
+     ],
+     [
+      "M",
+      "2026-07-01",
+      "2026-07-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ]
+  },
+  {
+   "id": "T38",
+   "rule": "PR11",
+   "report": "M",
+   "question": "전년 동월 대비",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-08-01",
+       "2026-08-31"
+      ],
+      [
+       "M",
+       "2025-08-01",
+       "2025-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-08-01",
+      "2026-08-31"
+     ],
+     [
+      "M",
+      "2025-08-01",
+      "2025-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2025-08-01",
+     "2025-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T39",
+   "rule": "PR11",
+   "report": "M",
+   "question": "작년 동기 대비",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-09-01",
+       "2026-08-31"
+      ],
+      [
+       "M",
+       "2024-09-01",
+       "2025-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2025-09-01",
+      "2026-08-31"
+     ],
+     [
+      "M",
+      "2024-09-01",
+      "2025-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-09-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2024-09-01",
+     "2025-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T40",
+   "rule": "PR11",
+   "report": "W",
+   "question": "전년 동주 대비",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2026-09-21",
+       "2026-09-27"
+      ],
+      [
+       "W",
+       "2025-09-22",
+       "2025-09-28"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2026-09-21",
+      "2026-09-27"
+     ],
+     [
+      "W",
+      "2025-09-22",
+      "2025-09-28"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2026-09-21",
+     "2026-09-27"
+    ],
+    [
+     "W",
+     "2025-09-22",
+     "2025-09-28"
+    ]
+   ]
+  },
+  {
+   "id": "T41",
+   "rule": "PR11",
+   "report": "M",
+   "question": "전년비 신장률",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-09-01",
+       "2026-08-31"
+      ],
+      [
+       "M",
+       "2024-09-01",
+       "2025-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2025-09-01",
+      "2026-08-31"
+     ],
+     [
+      "M",
+      "2024-09-01",
+      "2025-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-09-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2024-09-01",
+     "2025-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T42",
+   "rule": "PR11",
+   "report": "M",
+   "question": "지난달이랑 전년 동월 비교",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-07-01",
+       "2026-07-31"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "M",
+       "2025-07-01",
+       "2025-07-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-07-01",
+      "2026-07-31"
+     ]
+    ],
+    [
+     [
+      "M",
+      "2025-07-01",
+      "2025-07-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ],
+    [
+     "M",
+     "2025-07-01",
+     "2025-07-31"
+    ]
+   ]
+  },
+  {
+   "id": "T43",
+   "rule": "PR11",
+   "report": "M",
+   "question": "3월과 4월 매출 전년 대비",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-03-01",
+       "2026-03-31"
+      ],
+      [
+       "M",
+       "2026-04-01",
+       "2026-04-30"
+      ]
+     ],
+     [
+      [
+       "M",
+       "2025-03-01",
+       "2025-03-31"
+      ],
+      [
+       "M",
+       "2025-04-01",
+       "2025-04-30"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "M",
+       "2025-03-01",
+       "2025-03-31"
+      ],
+      [
+       "M",
+       "2025-04-01",
+       "2025-04-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-03-01",
+      "2026-03-31"
+     ],
+     [
+      "M",
+      "2026-04-01",
+      "2026-04-30"
+     ]
+    ],
+    [
+     [
+      "M",
+      "2025-03-01",
+      "2025-03-31"
+     ],
+     [
+      "M",
+      "2025-04-01",
+      "2025-04-30"
+     ]
+    ],
+    [
+     [
+      "M",
+      "2025-03-01",
+      "2025-03-31"
+     ],
+     [
+      "M",
+      "2025-04-01",
+      "2025-04-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ],
+    [
+     "M",
+     "2026-04-01",
+     "2026-04-30"
+    ],
+    [
+     "M",
+     "2025-03-01",
+     "2025-03-31"
+    ],
+    [
+     "M",
+     "2025-04-01",
+     "2025-04-30"
+    ]
+   ]
+  },
+  {
+   "id": "T44",
+   "rule": "PR11",
+   "report": "M",
+   "question": "상반기 전년 대비",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "H",
+       "2026-01-01",
+       "2026-06-30"
+      ]
+     ],
+     [
+      [
+       "H",
+       "2025-01-01",
+       "2025-06-30"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "H",
+       "2025-01-01",
+       "2025-06-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "H",
+      "2026-01-01",
+      "2026-06-30"
+     ]
+    ],
+    [
+     [
+      "H",
+      "2025-01-01",
+      "2025-06-30"
+     ]
+    ],
+    [
+     [
+      "H",
+      "2025-01-01",
+      "2025-06-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "H",
+     "2026-01-01",
+     "2026-06-30"
+    ],
+    [
+     "H",
+     "2025-01-01",
+     "2025-06-30"
+    ]
+   ]
+  },
+  {
+   "id": "T45",
+   "rule": "PR11",
+   "report": "M",
+   "question": "전년 3월 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-03-01",
+       "2025-03-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2025-03-01",
+      "2025-03-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-03-01",
+     "2025-03-31"
+    ]
+   ]
+  },
+  {
+   "id": "T46",
+   "rule": "PR12",
+   "report": "M",
+   "question": "작년은?",
+   "previous_question": "2026년 5월 매출",
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-05-01",
+       "2025-05-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2025-05-01",
+      "2025-05-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-05-01",
+     "2025-05-31"
+    ]
+   ]
+  },
+  {
+   "id": "T47",
+   "rule": "PR12",
+   "report": "M",
+   "question": "전월이랑 비교해줘",
+   "previous_question": "5월 매출",
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-05-01",
+       "2026-05-31"
+      ],
+      [
+       "M",
+       "2026-04-01",
+       "2026-04-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-05-01",
+      "2026-05-31"
+     ],
+     [
+      "M",
+      "2026-04-01",
+      "2026-04-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-05-01",
+     "2026-05-31"
+    ],
+    [
+     "M",
+     "2026-04-01",
+     "2026-04-30"
+    ]
+   ]
+  },
+  {
+   "id": "T48",
+   "rule": "PR12",
+   "report": "M",
+   "question": "다음 달은?",
+   "previous_question": "2026년 3월 매출",
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-04-01",
+       "2026-04-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-04-01",
+      "2026-04-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-04-01",
+     "2026-04-30"
+    ]
+   ]
+  },
+  {
+   "id": "T49",
+   "rule": "PR13",
+   "report": "M",
+   "question": "올해 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "Y",
+       "2026-01-01",
+       "2026-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "Y",
+      "2026-01-01",
+      "2026-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "Y",
+     "2026-01-01",
+     "2026-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T50",
+   "rule": "PR14",
+   "report": "M",
+   "question": "최근 7일 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "D",
+       "2026-08-25",
+       "2026-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "D",
+      "2026-08-25",
+      "2026-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "D",
+     "2026-08-25",
+     "2026-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T51",
+   "rule": "PR16",
+   "report": "M",
+   "question": "추석 판매액",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T52",
+   "rule": "PR17",
+   "report": "M",
+   "question": "전분기 대비 증감",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "Q",
+       "2026-04-01",
+       "2026-06-30"
+      ],
+      [
+       "Q",
+       "2026-01-01",
+       "2026-03-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "Q",
+      "2026-04-01",
+      "2026-06-30"
+     ],
+     [
+      "Q",
+      "2026-01-01",
+      "2026-03-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ],
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ]
+   ]
+  },
+  {
+   "id": "T53",
+   "rule": "PR18",
+   "report": "M",
+   "question": "어제 판매액",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "D",
+       "2026-08-30",
+       "2026-08-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "D",
+      "2026-08-30",
+      "2026-08-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "D",
+     "2026-08-30",
+     "2026-08-30"
+    ]
+   ]
+  },
+  {
+   "id": "T54",
+   "rule": "PP1",
+   "report": "M",
+   "question": "하반기 출시 신제품 성과",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T55",
+   "rule": "PP1",
+   "report": "M",
+   "question": "3월과 4월 출시 제품 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T56",
+   "rule": "PP2",
+   "report": "W",
+   "question": "캠페인 2주차 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T57",
+   "rule": "PP2",
+   "report": "W",
+   "question": "세일 전 주 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T58",
+   "rule": "PR2",
+   "report": "M",
+   "question": "1, 3, 5월 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": [
+    [
+     "M",
+     "2026-01-01",
+     "2026-01-31"
+    ],
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ],
+    [
+     "M",
+     "2026-05-01",
+     "2026-05-31"
+    ]
+   ]
+  },
+  {
+   "id": "T59",
+   "rule": "PR2",
+   "report": "M",
+   "question": "매출 TOP 10, 9월 기준",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": [
+    [
+     "M",
+     "2025-09-01",
+     "2025-09-30"
+    ]
+   ]
+  },
+  {
+   "id": "T60",
+   "rule": "PR3",
+   "report": "M",
+   "question": "구매주기 3주차 고객",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T61",
+   "rule": "PR3",
+   "report": "W",
+   "question": "올해 12주차 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2026-03-16",
+       "2026-03-22"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2026-03-16",
+      "2026-03-22"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2026-03-16",
+     "2026-03-22"
+    ]
+   ]
+  },
+  {
+   "id": "T62",
+   "rule": "PR4",
+   "report": "M",
+   "question": "점유율 25.12% 브랜드",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T63",
+   "rule": "PR4",
+   "report": "M",
+   "question": "상품코드 202604 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T64",
+   "rule": "PR4",
+   "report": "M",
+   "question": "Q3 프로틴 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T65",
+   "rule": "PR5",
+   "report": "M",
+   "question": "지난 2분기 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T66",
+   "rule": "PR6",
+   "report": "W",
+   "question": "이번 주력 상품 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T67",
+   "rule": "PR7",
+   "report": "M",
+   "question": "지난 주문 건수",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T68",
+   "rule": "PR8",
+   "report": "M",
+   "question": "재작년 하반기 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": [
+    [
+     "H",
+     "2024-07-01",
+     "2024-12-31"
+    ]
+   ]
+  },
+  {
+   "id": "T69",
+   "rule": "PR9",
+   "report": "W",
+   "question": "전주와 광주 매출 비교",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T70",
+   "rule": "PR9",
+   "report": "M",
+   "question": "전월세 지역 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T71",
+   "rule": "PR9",
+   "report": "M",
+   "question": "3월 초 매출 전월 대비",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "D",
+       "2026-03-01",
+       "2026-03-10"
+      ]
+     ],
+     [
+      [
+       "D",
+       "2025-03-01",
+       "2025-03-10"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "D",
+      "2026-03-01",
+      "2026-03-10"
+     ]
+    ],
+    [
+     [
+      "D",
+      "2025-03-01",
+      "2025-03-10"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "D",
+     "2026-03-01",
+     "2026-03-10"
+    ]
+   ]
+  },
+  {
+   "id": "T72",
+   "rule": "PR9",
+   "report": "W",
+   "question": "최근 4주 전주 대비",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2026-08-31",
+       "2026-09-27"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2026-08-31",
+      "2026-09-27"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2026-08-31",
+     "2026-09-27"
+    ]
+   ]
+  },
+  {
+   "id": "T73",
+   "rule": "PR11",
+   "report": "M",
+   "question": "11년 전통 브랜드 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T74",
+   "rule": "PR11",
+   "report": "M",
+   "question": "전년도 상반기 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "H",
+       "2025-01-01",
+       "2025-06-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "H",
+      "2025-01-01",
+      "2025-06-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "H",
+     "2025-01-01",
+     "2025-06-30"
+    ]
+   ]
+  },
+  {
+   "id": "T75",
+   "rule": "PR12",
+   "report": "M",
+   "question": "전분기는?",
+   "previous_question": "2026년 2분기 매출",
+   "expected_groups": [
+    [
+     [
+      [
+       "Q",
+       "2026-01-01",
+       "2026-03-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "Q",
+      "2026-01-01",
+      "2026-03-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ]
+   ]
+  },
+  {
+   "id": "T76",
+   "rule": "PR12",
+   "report": "M",
+   "question": "이 내용 전달 부탁해",
+   "previous_question": "5월 매출",
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T77",
+   "rule": "PR14",
+   "report": "M",
+   "question": "지난해 상반기 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-01-01",
+       "2025-06-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "H",
+      "2025-01-01",
+      "2025-06-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-01-01",
+     "2025-06-30"
+    ]
+   ]
+  },
+  {
+   "id": "T78",
+   "rule": "PR17",
+   "report": "M",
+   "question": "이번 분기 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "Q",
+       "2026-07-01",
+       "2026-09-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "Q",
+      "2026-07-01",
+      "2026-09-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "Q",
+     "2026-07-01",
+     "2026-09-30"
+    ]
+   ]
+  },
+  {
+   "id": "T79",
+   "rule": "PR18",
+   "report": "M",
+   "question": "그제품 매출 알려줘",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T80",
+   "rule": "PP1",
+   "report": "W",
+   "question": "8월 중에 출시된 상품",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T81",
+   "rule": "PR2",
+   "report": "M",
+   "question": "3월 말에 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "D",
+       "2026-03-21",
+       "2026-03-31"
+      ]
+     ],
+     [
+      [
+       "D",
+       "2025-03-21",
+       "2025-03-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "D",
+      "2026-03-21",
+      "2026-03-31"
+     ]
+    ],
+    [
+     [
+      "D",
+      "2025-03-21",
+      "2025-03-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "D",
+     "2026-03-21",
+     "2026-03-31"
+    ]
+   ]
+  },
+  {
+   "id": "T82",
+   "rule": "PR2",
+   "report": "M",
+   "question": "3월 중 가장 많이 팔린 상품",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-03-01",
+       "2026-03-31"
+      ]
+     ],
+     [
+      [
+       "M",
+       "2025-03-01",
+       "2025-03-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-03-01",
+      "2026-03-31"
+     ]
+    ],
+    [
+     [
+      "M",
+      "2025-03-01",
+      "2025-03-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ]
+  },
+  {
+   "id": "T83",
+   "rule": "PR2",
+   "report": "M",
+   "question": "5월까지 누적 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T84",
+   "rule": "PR2",
+   "report": "M",
+   "question": "3월 4월 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-03-01",
+       "2026-03-31"
+      ],
+      [
+       "M",
+       "2026-04-01",
+       "2026-04-30"
+      ]
+     ],
+     [
+      [
+       "M",
+       "2025-03-01",
+       "2025-03-31"
+      ],
+      [
+       "M",
+       "2025-04-01",
+       "2025-04-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-03-01",
+      "2026-03-31"
+     ],
+     [
+      "M",
+      "2026-04-01",
+      "2026-04-30"
+     ]
+    ],
+    [
+     [
+      "M",
+      "2025-03-01",
+      "2025-03-31"
+     ],
+     [
+      "M",
+      "2025-04-01",
+      "2025-04-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ],
+    [
+     "M",
+     "2026-04-01",
+     "2026-04-30"
+    ]
+   ]
+  },
+  {
+   "id": "T85",
+   "rule": "PR2",
+   "report": "M",
+   "question": "5월생 고객 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T86",
+   "rule": "PR4",
+   "report": "M",
+   "question": "용량 1/2 제품",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T87",
+   "rule": "PR4",
+   "report": "W",
+   "question": "SKU 202603 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T88",
+   "rule": "PR7",
+   "report": "M",
+   "question": "지난달보다 매출 늘었어?",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-07-01",
+       "2026-07-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-07-01",
+      "2026-07-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ]
+  },
+  {
+   "id": "T89",
+   "rule": "PR9",
+   "report": "W",
+   "question": "광주 전주 매출 비교",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T90",
+   "rule": "PR12",
+   "report": "M",
+   "question": "작년은?",
+   "previous_question": "3월과 4월 매출",
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-03-01",
+       "2025-03-31"
+      ],
+      [
+       "M",
+       "2025-04-01",
+       "2025-04-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2025-03-01",
+      "2025-03-31"
+     ],
+     [
+      "M",
+      "2025-04-01",
+      "2025-04-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-03-01",
+     "2025-03-31"
+    ],
+    [
+     "M",
+     "2025-04-01",
+     "2025-04-30"
+    ]
+   ]
+  },
+  {
+   "id": "T91",
+   "rule": "PR12",
+   "report": "W",
+   "question": "전주는?",
+   "previous_question": "최근 4주 매출",
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T92",
+   "rule": "PR13",
+   "report": "M",
+   "question": "올해의 브랜드 수상 제품 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T93",
+   "rule": "PR17",
+   "report": "M",
+   "question": "이번 분기 전분기 대비",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "Q",
+       "2026-07-01",
+       "2026-09-30"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "Q",
+       "2026-04-01",
+       "2026-06-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "Q",
+      "2026-07-01",
+      "2026-09-30"
+     ]
+    ],
+    [
+     [
+      "Q",
+      "2026-04-01",
+      "2026-06-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "Q",
+     "2026-07-01",
+     "2026-09-30"
+    ],
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ]
+  },
+  {
+   "id": "T94",
+   "rule": "PR18",
+   "report": "M",
+   "question": "어제 말한 거 다시 보여줘",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T95",
+   "rule": "PR2",
+   "report": "M",
+   "question": "3월부터 지난달까지 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-03-01",
+       "2026-07-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-03-01",
+      "2026-07-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-07-31"
+    ]
+   ]
+  },
+  {
+   "id": "T96",
+   "rule": "PR2",
+   "report": "M",
+   "question": "3월부터 오늘까지 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-03-01",
+       "2026-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-03-01",
+      "2026-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T97",
+   "rule": "PR4",
+   "report": "M",
+   "question": "3/15 행사 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "D",
+       "2026-03-15",
+       "2026-03-15"
+      ]
+     ],
+     [
+      [
+       "D",
+       "2025-03-15",
+       "2025-03-15"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "D",
+      "2026-03-15",
+      "2026-03-15"
+     ]
+    ],
+    [
+     [
+      "D",
+      "2025-03-15",
+      "2025-03-15"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "D",
+     "2026-03-15",
+     "2026-03-15"
+    ]
+   ]
+  },
+  {
+   "id": "T98",
+   "rule": "PR4",
+   "report": "M",
+   "question": "3/15(토) 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "D",
+       "2026-03-15",
+       "2026-03-15"
+      ]
+     ],
+     [
+      [
+       "D",
+       "2025-03-15",
+       "2025-03-15"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "D",
+      "2026-03-15",
+      "2026-03-15"
+     ]
+    ],
+    [
+     [
+      "D",
+      "2025-03-15",
+      "2025-03-15"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "D",
+     "2026-03-15",
+     "2026-03-15"
+    ]
+   ]
+  },
+  {
+   "id": "T99",
+   "rule": "PR4",
+   "report": "M",
+   "question": "Q3 2025 실적",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "Q",
+       "2025-07-01",
+       "2025-09-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "Q",
+      "2025-07-01",
+      "2025-09-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "Q",
+     "2025-07-01",
+     "2025-09-30"
+    ]
+   ]
+  },
+  {
+   "id": "T100",
+   "rule": "PR4",
+   "report": "M",
+   "question": "매장 3/4 취급",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T101",
+   "rule": "PR6",
+   "report": "M",
+   "question": "이번 달까지의 누적",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T102",
+   "rule": "PR7",
+   "report": "M",
+   "question": "지난달까지 누적 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T103",
+   "rule": "PR9",
+   "report": "W",
+   "question": "전주 점유율",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2026-09-14",
+       "2026-09-20"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2026-09-14",
+      "2026-09-20"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2026-09-14",
+     "2026-09-20"
+    ]
+   ]
+  },
+  {
+   "id": "T104",
+   "rule": "PR11",
+   "report": "M",
+   "question": "작년 동월 대비",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-08-01",
+       "2026-08-31"
+      ],
+      [
+       "M",
+       "2025-08-01",
+       "2025-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-08-01",
+      "2026-08-31"
+     ],
+     [
+      "M",
+      "2025-08-01",
+      "2025-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2025-08-01",
+     "2025-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T105",
+   "rule": "PR11",
+   "report": "M",
+   "question": "작년이랑 비교해줘",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-09-01",
+       "2026-08-31"
+      ],
+      [
+       "M",
+       "2024-09-01",
+       "2025-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2025-09-01",
+      "2026-08-31"
+     ],
+     [
+      "M",
+      "2024-09-01",
+      "2025-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-09-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2024-09-01",
+     "2025-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T106",
+   "rule": "PR12",
+   "report": "M",
+   "question": "올해는?",
+   "previous_question": "작년 매출",
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-01-01",
+       "2026-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-01-01",
+      "2026-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-01-01",
+     "2026-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T107",
+   "rule": "PR12",
+   "report": "M",
+   "question": "작년은?",
+   "previous_question": "전년 대비 매출",
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2024-09-01",
+       "2025-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2024-09-01",
+      "2025-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2024-09-01",
+     "2025-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T108",
+   "rule": "PR18",
+   "report": "M",
+   "question": "어제 대비 오늘",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "D",
+       "2026-08-30",
+       "2026-08-30"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "D",
+       "2026-08-31",
+       "2026-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "D",
+      "2026-08-30",
+      "2026-08-30"
+     ]
+    ],
+    [
+     [
+      "D",
+      "2026-08-31",
+      "2026-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "D",
+     "2026-08-30",
+     "2026-08-30"
+    ],
+    [
+     "D",
+     "2026-08-31",
+     "2026-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T109",
+   "rule": "PR18",
+   "report": "M",
+   "question": "어제는?",
+   "previous_question": "2026년 3월 15일 매출",
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T110",
+   "rule": "PR2",
+   "report": "M",
+   "question": "4월부터 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-04-01",
+       "2026-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-04-01",
+      "2026-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-04-01",
+     "2026-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T111",
+   "rule": "PR1",
+   "report": "M",
+   "question": "2026년 5월까지 누적",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T112",
+   "rule": "PR2",
+   "report": "M",
+   "question": "4월부터 6월 말까지 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": [
+    [
+     "M",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ]
+  },
+  {
+   "id": "T113",
+   "rule": "PR2",
+   "report": "M",
+   "question": "3월 25일부터 4월 5일까지 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "D",
+       "2026-03-25",
+       "2026-04-05"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "D",
+      "2026-03-25",
+      "2026-04-05"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "D",
+     "2026-03-25",
+     "2026-04-05"
+    ]
+   ]
+  },
+  {
+   "id": "T114",
+   "rule": "PR2",
+   "report": "M",
+   "question": "작년 대비 5월 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-05-01",
+       "2026-05-31"
+      ]
+     ],
+     [
+      [
+       "M",
+       "2025-05-01",
+       "2025-05-31"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "M",
+       "2025-05-01",
+       "2025-05-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-05-01",
+      "2026-05-31"
+     ]
+    ],
+    [
+     [
+      "M",
+      "2025-05-01",
+      "2025-05-31"
+     ]
+    ],
+    [
+     [
+      "M",
+      "2025-05-01",
+      "2025-05-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-05-01",
+     "2026-05-31"
+    ],
+    [
+     "M",
+     "2025-05-01",
+     "2025-05-31"
+    ]
+   ]
+  },
+  {
+   "id": "T115",
+   "rule": "PR3",
+   "report": "W",
+   "question": "10주차부터 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": [
+    [
+     "W",
+     "2026-03-02",
+     "2026-09-27"
+    ]
+   ]
+  },
+  {
+   "id": "T116",
+   "rule": "PR4",
+   "report": "M",
+   "question": "3/15까지 누적",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T117",
+   "rule": "PR4",
+   "report": "M",
+   "question": "1/2 할인 행사 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T118",
+   "rule": "PR7",
+   "report": "M",
+   "question": "지난달 첫째 주 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T119",
+   "rule": "PR7",
+   "report": "M",
+   "question": "지난달 말 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": [
+    [
+     "D",
+     "2026-07-21",
+     "2026-07-31"
+    ]
+   ]
+  },
+  {
+   "id": "T120",
+   "rule": "PP2",
+   "report": "M",
+   "question": "추석 직전 2주 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T121",
+   "rule": "PR12",
+   "report": "M",
+   "question": "MoM은?",
+   "previous_question": "5월 매출",
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-05-01",
+       "2026-05-31"
+      ],
+      [
+       "M",
+       "2026-04-01",
+       "2026-04-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-05-01",
+      "2026-05-31"
+     ],
+     [
+      "M",
+      "2026-04-01",
+      "2026-04-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-05-01",
+     "2026-05-31"
+    ],
+    [
+     "M",
+     "2026-04-01",
+     "2026-04-30"
+    ]
+   ]
+  },
+  {
+   "id": "T122",
+   "rule": "PR12",
+   "report": "M",
+   "question": "YoY는?",
+   "previous_question": "2026년 5월 매출",
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-05-01",
+       "2026-05-31"
+      ],
+      [
+       "M",
+       "2025-05-01",
+       "2025-05-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-05-01",
+      "2026-05-31"
+     ],
+     [
+      "M",
+      "2025-05-01",
+      "2025-05-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-05-01",
+     "2026-05-31"
+    ],
+    [
+     "M",
+     "2025-05-01",
+     "2025-05-31"
+    ]
+   ]
+  },
+  {
+   "id": "T123",
+   "rule": "PR2",
+   "report": "M",
+   "question": "작년 3, 4월 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-03-01",
+       "2025-03-31"
+      ],
+      [
+       "M",
+       "2025-04-01",
+       "2025-04-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2025-03-01",
+      "2025-03-31"
+     ],
+     [
+      "M",
+      "2025-04-01",
+      "2025-04-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-03-01",
+     "2025-03-31"
+    ],
+    [
+     "M",
+     "2025-04-01",
+     "2025-04-30"
+    ]
+   ]
+  },
+  {
+   "id": "T124",
+   "rule": "PR2",
+   "report": "M",
+   "question": "작년도 3월 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-03-01",
+       "2025-03-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2025-03-01",
+      "2025-03-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-03-01",
+     "2025-03-31"
+    ]
+   ]
+  },
+  {
+   "id": "T125",
+   "rule": "PR3",
+   "report": "W",
+   "question": "작년 10~12주차 판매",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2025-03-03",
+       "2025-03-23"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2025-03-03",
+      "2025-03-23"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2025-03-03",
+     "2025-03-23"
+    ]
+   ]
+  },
+  {
+   "id": "T126",
+   "rule": "PR1",
+   "report": "M",
+   "question": "2025년 10월부터 12월 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-10-01",
+       "2025-12-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2025-10-01",
+      "2025-12-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-10-01",
+     "2025-12-31"
+    ]
+   ]
+  },
+  {
+   "id": "T127",
+   "rule": "PR4",
+   "report": "M",
+   "question": "3/15 할인 행사 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "D",
+       "2026-03-15",
+       "2026-03-15"
+      ]
+     ],
+     [
+      [
+       "D",
+       "2025-03-15",
+       "2025-03-15"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "D",
+      "2026-03-15",
+      "2026-03-15"
+     ]
+    ],
+    [
+     [
+      "D",
+      "2025-03-15",
+      "2025-03-15"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "D",
+     "2026-03-15",
+     "2026-03-15"
+    ]
+   ]
+  },
+  {
+   "id": "T128",
+   "rule": "PR4",
+   "report": "W",
+   "question": "W10~W12 판매",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": [
+    [
+     "W",
+     "2026-03-02",
+     "2026-03-22"
+    ]
+   ]
+  },
+  {
+   "id": "T129",
+   "rule": "PR7",
+   "report": "M",
+   "question": "지난달 말일 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": [
+    [
+     "D",
+     "2026-07-31",
+     "2026-07-31"
+    ]
+   ]
+  },
+  {
+   "id": "T130",
+   "rule": "PR13",
+   "report": "M",
+   "question": "올해 초 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T131",
+   "rule": "PR1",
+   "report": "M",
+   "question": "4월 30일부터 4월 1일까지",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T132",
+   "rule": "PR2",
+   "report": "M",
+   "question": "작년 설 대비 올해 3월 1일 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "D",
+       "2026-03-01",
+       "2026-03-01"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "D",
+      "2026-03-01",
+      "2026-03-01"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "D",
+     "2026-03-01",
+     "2026-03-01"
+    ]
+   ]
+  },
+  {
+   "id": "T133",
+   "rule": "PR2",
+   "report": "D",
+   "question": "작년 추석 때처럼, 7월 20일부터 7월 26일까지 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "D",
+       "2026-07-20",
+       "2026-07-26"
+      ]
+     ],
+     [
+      [
+       "D",
+       "2025-07-20",
+       "2025-07-26"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "D",
+      "2026-07-20",
+      "2026-07-26"
+     ]
+    ],
+    [
+     [
+      "D",
+      "2025-07-20",
+      "2025-07-26"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "D",
+     "2026-07-20",
+     "2026-07-26"
+    ]
+   ]
+  },
+  {
+   "id": "T134",
+   "rule": "PR3",
+   "report": "W",
+   "question": "작년 매출이랑 비교해서 12주차 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-01-01",
+       "2025-12-31"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "W",
+       "2026-03-16",
+       "2026-03-22"
+      ]
+     ],
+     [
+      [
+       "W",
+       "2025-03-17",
+       "2025-03-23"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    ],
+    [
+     [
+      "W",
+      "2026-03-16",
+      "2026-03-22"
+     ]
+    ],
+    [
+     [
+      "W",
+      "2025-03-17",
+      "2025-03-23"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-01-01",
+     "2025-12-31"
+    ],
+    [
+     "W",
+     "2026-03-16",
+     "2026-03-22"
+    ]
+   ]
+  },
+  {
+   "id": "T135",
+   "rule": "PR4",
+   "report": "W",
+   "question": "작년 W10 대비 올해 W10",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2025-03-03",
+       "2025-03-09"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "W",
+       "2026-03-02",
+       "2026-03-08"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2025-03-03",
+      "2025-03-09"
+     ]
+    ],
+    [
+     [
+      "W",
+      "2026-03-02",
+      "2026-03-08"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2025-03-03",
+     "2025-03-09"
+    ],
+    [
+     "W",
+     "2026-03-02",
+     "2026-03-08"
+    ]
+   ]
+  },
+  {
+   "id": "T136",
+   "rule": "PR3",
+   "report": "W",
+   "question": "작년 12주차는?",
+   "previous_question": "2026년 10주차",
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2025-03-17",
+       "2025-03-23"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2025-03-17",
+      "2025-03-23"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2025-03-17",
+     "2025-03-23"
+    ]
+   ]
+  },
+  {
+   "id": "T137",
+   "rule": "PR2",
+   "report": "M",
+   "question": "2025년 3, 4월 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-03-01",
+       "2025-03-31"
+      ],
+      [
+       "M",
+       "2025-04-01",
+       "2025-04-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2025-03-01",
+      "2025-03-31"
+     ],
+     [
+      "M",
+      "2025-04-01",
+      "2025-04-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-03-01",
+     "2025-03-31"
+    ],
+    [
+     "M",
+     "2025-04-01",
+     "2025-04-30"
+    ]
+   ]
+  },
+  {
+   "id": "T138",
+   "rule": "PR17",
+   "report": "M",
+   "question": "지난 분기 첫 달 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": [
+    [
+     "M",
+     "2026-04-01",
+     "2026-04-30"
+    ]
+   ]
+  },
+  {
+   "id": "T139",
+   "rule": "PR13",
+   "report": "M",
+   "question": "올해 여름 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T140",
+   "rule": "PP2",
+   "report": "M",
+   "question": "작년 추석 직전 2주 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T141",
+   "rule": "PR2",
+   "report": "M",
+   "question": "재작년 3, 4월 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": [
+    [
+     "M",
+     "2024-03-01",
+     "2024-03-31"
+    ],
+    [
+     "M",
+     "2024-04-01",
+     "2024-04-30"
+    ]
+   ]
+  },
+  {
+   "id": "T142",
+   "rule": "PR4",
+   "report": "M",
+   "question": "2026-Q1 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "Q",
+       "2026-01-01",
+       "2026-03-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "Q",
+      "2026-01-01",
+      "2026-03-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ]
+   ]
+  },
+  {
+   "id": "T143",
+   "rule": "PR4",
+   "report": "M",
+   "question": "3/15이 넘는 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T144",
+   "rule": "PR12",
+   "report": "M",
+   "question": "Q/Q는?",
+   "previous_question": "2025년 4분기 매출",
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-10-01",
+       "2025-12-31"
+      ],
+      [
+       "Q",
+       "2025-07-01",
+       "2025-09-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2025-10-01",
+      "2025-12-31"
+     ],
+     [
+      "Q",
+      "2025-07-01",
+      "2025-09-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-10-01",
+     "2025-12-31"
+    ],
+    [
+     "Q",
+     "2025-07-01",
+     "2025-09-30"
+    ]
+   ]
+  },
+  {
+   "id": "T145",
+   "rule": "PR12",
+   "report": "M",
+   "question": "QoQ랑 YoY는?",
+   "previous_question": "2025년 4분기 매출",
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": [
+    [
+     "Q",
+     "2025-10-01",
+     "2025-12-31"
+    ],
+    [
+     "Q",
+     "2025-07-01",
+     "2025-09-30"
+    ],
+    [
+     "Q",
+     "2024-10-01",
+     "2024-12-31"
+    ]
+   ]
+  },
+  {
+   "id": "T146",
+   "rule": "PR7",
+   "report": "D",
+   "question": "지난주 토일 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": [
+    [
+     "D",
+     "2026-08-29",
+     "2026-08-30"
+    ]
+   ]
+  },
+  {
+   "id": "T147",
+   "rule": "PR1",
+   "report": "M",
+   "question": "5월 10일부터 4월 1일까지",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T148",
+   "rule": "PR1",
+   "report": "W",
+   "question": "작년 3월 15일 판매",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2025-03-10",
+       "2025-03-16"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2025-03-10",
+      "2025-03-16"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2025-03-10",
+     "2025-03-16"
+    ]
+   ]
+  },
+  {
+   "id": "T149",
+   "rule": "PR7",
+   "report": "M",
+   "question": "지난달 일일 평균 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-07-01",
+       "2026-07-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-07-01",
+      "2026-07-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ]
+  },
+  {
+   "id": "T150",
+   "rule": "PR13",
+   "report": "M",
+   "question": "올해 설탕 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "Y",
+       "2026-01-01",
+       "2026-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "Y",
+      "2026-01-01",
+      "2026-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "Y",
+     "2026-01-01",
+     "2026-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T151",
+   "rule": "PR13",
+   "report": "M",
+   "question": "올해 행사 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "Y",
+       "2026-01-01",
+       "2026-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "Y",
+      "2026-01-01",
+      "2026-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "Y",
+     "2026-01-01",
+     "2026-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T152",
+   "rule": "PP2",
+   "report": "M",
+   "question": "2026년 3월 행사 전 1주 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T153",
+   "rule": "PR2",
+   "report": "M",
+   "question": "올해 연말 12월 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-12-01",
+       "2026-12-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-12-01",
+      "2026-12-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-12-01",
+     "2026-12-31"
+    ]
+   ]
+  },
+  {
+   "id": "T154",
+   "rule": "PR4",
+   "report": "W",
+   "question": "2025년 W10 판매",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2025-03-03",
+       "2025-03-09"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2025-03-03",
+      "2025-03-09"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2025-03-03",
+     "2025-03-09"
+    ]
+   ]
+  },
+  {
+   "id": "T155",
+   "rule": "PR8",
+   "report": "M",
+   "question": "재작년 W10 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": [
+    [
+     "W",
+     "2024-03-04",
+     "2024-03-10"
+    ]
+   ]
+  },
+  {
+   "id": "T156",
+   "rule": "PR11",
+   "report": "M",
+   "question": "재작년 대비 지난달 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "Y",
+       "2024-01-01",
+       "2024-12-31"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "M",
+       "2026-07-01",
+       "2026-07-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "Y",
+      "2024-01-01",
+      "2024-12-31"
+     ]
+    ],
+    [
+     [
+      "M",
+      "2026-07-01",
+      "2026-07-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "Y",
+     "2024-01-01",
+     "2024-12-31"
+    ],
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ]
+  },
+  {
+   "id": "T157",
+   "rule": "PR2",
+   "report": "M",
+   "question": "작년 3월 대비 4월 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-03-01",
+       "2025-03-31"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "M",
+       "2025-04-01",
+       "2025-04-30"
+      ]
+     ],
+     [
+      [
+       "M",
+       "2026-04-01",
+       "2026-04-30"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2025-03-01",
+      "2025-03-31"
+     ]
+    ],
+    [
+     [
+      "M",
+      "2026-04-01",
+      "2026-04-30"
+     ]
+    ],
+    [
+     [
+      "M",
+      "2025-04-01",
+      "2025-04-30"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-03-01",
+     "2025-03-31"
+    ],
+    [
+     "M",
+     "2025-04-01",
+     "2025-04-30"
+    ]
+   ]
+  },
+  {
+   "id": "T158",
+   "rule": "PR7",
+   "report": "M",
+   "question": "지난달 첫 주문 고객 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-07-01",
+       "2026-07-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-07-01",
+      "2026-07-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ]
+  },
+  {
+   "id": "T159",
+   "rule": "PR4",
+   "report": "W",
+   "question": "2026.03.15 판매",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2026-03-09",
+       "2026-03-15"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2026-03-09",
+      "2026-03-15"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2026-03-09",
+     "2026-03-15"
+    ]
+   ]
+  },
+  {
+   "id": "T160",
+   "rule": "PR1",
+   "report": "W",
+   "question": "2026년 3월 15일부터 21일까지 판매",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2026-03-09",
+       "2026-03-22"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2026-03-09",
+      "2026-03-22"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2026-03-09",
+     "2026-03-22"
+    ]
+   ]
+  },
+  {
+   "id": "T161",
+   "rule": "PR13",
+   "report": "M",
+   "question": "올해 추석맞이 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T162",
+   "rule": "PR13",
+   "report": "M",
+   "question": "올해 설비 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "Y",
+       "2026-01-01",
+       "2026-08-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "Y",
+      "2026-01-01",
+      "2026-08-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "Y",
+     "2026-01-01",
+     "2026-08-31"
+    ]
+   ]
+  },
+  {
+   "id": "T163",
+   "rule": "PR13",
+   "report": "M",
+   "question": "올해 여름철 매출",
+   "previous_question": null,
+   "expected_groups": [],
+   "expected_options": [],
+   "expected": []
+  },
+  {
+   "id": "T164",
+   "rule": "PR9",
+   "report": "M",
+   "question": "작년 매출 전월 대비",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-01-01",
+       "2025-12-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2025-01-01",
+      "2025-12-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-01-01",
+     "2025-12-31"
+    ]
+   ]
+  },
+  {
+   "id": "T165",
+   "rule": "PR2",
+   "report": "M",
+   "question": "25년도 3월 매출",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2025-03-01",
+       "2025-03-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2025-03-01",
+      "2025-03-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2025-03-01",
+     "2025-03-31"
+    ]
+   ]
+  },
+  {
+   "id": "T166",
+   "rule": "PR11",
+   "report": "M",
+   "question": "재작년이랑 작년 비교",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "Y",
+       "2024-01-01",
+       "2024-12-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "Y",
+      "2024-01-01",
+      "2024-12-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "Y",
+     "2024-01-01",
+     "2024-12-31"
+    ]
+   ]
+  },
+  {
+   "id": "T167",
+   "rule": "PR3",
+   "report": "W",
+   "question": "51~2주차 판매",
+   "previous_question": null,
+   "expected_groups": [
+    [
+     [
+      [
+       "W",
+       "2025-12-15",
+       "2026-01-11"
+      ]
+     ],
+     [
+      [
+       "W",
+       "2024-12-16",
+       "2025-01-12"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "W",
+      "2025-12-15",
+      "2026-01-11"
+     ]
+    ],
+    [
+     [
+      "W",
+      "2024-12-16",
+      "2025-01-12"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "W",
+     "2025-12-15",
+     "2026-01-11"
+    ]
+   ]
+  },
+  {
+   "id": "T168",
+   "rule": "PR12",
+   "report": "M",
+   "question": "QoQ는?",
+   "previous_question": "2026년 2분기 매출",
+   "expected_groups": [
+    [
+     [
+      [
+       "M",
+       "2026-04-01",
+       "2026-06-30"
+      ],
+      [
+       "Q",
+       "2026-01-01",
+       "2026-03-31"
+      ]
+     ]
+    ]
+   ],
+   "expected_options": [
+    [
+     [
+      "M",
+      "2026-04-01",
+      "2026-06-30"
+     ],
+     [
+      "Q",
+      "2026-01-01",
+      "2026-03-31"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "M",
+     "2026-04-01",
+     "2026-06-30"
+    ],
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ]
+   ]
+  }
+ ]
+}

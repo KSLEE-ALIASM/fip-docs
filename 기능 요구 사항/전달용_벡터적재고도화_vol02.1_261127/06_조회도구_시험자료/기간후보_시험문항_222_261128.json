@@ -1,0 +1,3288 @@
+{
+ "note": "조회 도구 기간 후보 시험 문항 — 규칙을 보지 않은 출제자가 만든 222문항(11-28). 리포트 W = 닐슨 주간(데이터 2025-09-29 ~ 2026-09-27), D = 엘포인트 일간 · M = 엘포인트 월간(2025-09-01 ~ 2026-08-31), 기준일 = 데이터 끝. expected = [단위, 시작, 끝](단위 D · W · M · Q · H · Y), 빈 목록 = 기간 없음(후보가 생기면 오탐). 해석은 설계안 5-2 '기간 해석 규칙 표'(정본 — PP1 · PP2 · PR1 ~ PR18)를 따름(정답도 그 표에 맞춤). 채점 규칙(11차 검토): ① 분모 = 정답 기간이 데이터 범위와 겹치는 문항, 정답이 모두 범위 밖인 문항은 따로('범위 안 후보가 생기면 틀림' — ②-a 를 막으므로), 함정(정답 [])은 따로(후보가 생기면 오탐) ② 날짜는 데이터 범위로 자른 뒤 비교(데이터 끝을 넘는 달력 끝 '09-30'은 '09-27'과 같게) ③ 단위(M · Y 등)는 비교하지 않음 ④ W 리포트는 시작 · 끝을 주(월 ~ 일)로 맞춰 비교(주 리포트의 '올해 · YTD'가 1월 1일 · 그 주 월요일 어느 쪽이어도 같음) ⑤ 묶음 제약: 표현마다 선택지 하나를 골라 정답이 모두 나와야 맞음(설계안 5-2). 고른 기간에 정답 밖 기간이 섞이면(예: '전월'에 마지막 달까지) '틀린 기간 선택'으로 따로 셈 — 시험 6 켜는 조건 ② ⑥ kind 에 '애매'가 붙은 문항(G034 · G062 · G096 · G189 · G216 — G034 · G096 은 15차 검토에서 더함)은 따로 셈. ⑦ (12차) W 리포트의 달 · 분기 · 연 정답은 달력 날짜로 적었으나 운영 후보는 NIQ 달 배정 주(설계안 5-7) — 채점 때 정답 달을 NIQ 배정 주로 바꿔 비교. 측정 코드 예: Claude 쪽 기간 해석 점검의 period_measure_llm.py(요청하면 드림)",
+ "cases": [
+  {
+   "id": "G001",
+   "report": "D",
+   "question": "2026년 3월 신라면 판매액은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "연도 있는 달"
+  },
+  {
+   "id": "G002",
+   "report": "W",
+   "question": "2026년 5월 진라면 판매액 알려줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-05-01",
+     "2026-05-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "연도 있는 달"
+  },
+  {
+   "id": "G003",
+   "report": "M",
+   "question": "2025년 11월 너구리 매출은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-11-01",
+     "2025-11-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "연도 있는 달"
+  },
+  {
+   "id": "G004",
+   "report": "D",
+   "question": "2025년 7월 신라면 판매액은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-07-01",
+     "2025-07-31"
+    ]
+   ],
+   "expected_note": "범위 밖(데이터 2025-09-01부터)",
+   "kind": "연도 있는 달"
+  },
+  {
+   "id": "G005",
+   "report": "W",
+   "question": "26년 4월 신라면 판매액은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-04-01",
+     "2026-04-30"
+    ]
+   ],
+   "expected_note": "두 자리 연도",
+   "kind": "연도 있는 달"
+  },
+  {
+   "id": "G006",
+   "report": "M",
+   "question": "2026년 9월 판매액은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-09-01",
+     "2026-09-30"
+    ]
+   ],
+   "expected_note": "범위 밖(데이터 2026-08-31까지)",
+   "kind": "연도 있는 달"
+  },
+  {
+   "id": "G007",
+   "report": "M",
+   "question": "2026년3월 신라면 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "띄어쓰기 없음"
+  },
+  {
+   "id": "G008",
+   "report": "D",
+   "question": "2026 년 3 월 안성탕면 판매액은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "띄어쓰기 과다"
+  },
+  {
+   "id": "G009",
+   "report": "W",
+   "question": "26년3월 진라면 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "띄어쓰기 없음"
+  },
+  {
+   "id": "G010",
+   "report": "D",
+   "question": "2025년12월신라면판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-12-01",
+     "2025-12-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "띄어쓰기 없음"
+  },
+  {
+   "id": "G011",
+   "report": "D",
+   "question": "3월 신라면 판매액은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "연도 없는 달"
+  },
+  {
+   "id": "G012",
+   "report": "D",
+   "question": "9월 신라면 판매액은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-09-01",
+     "2025-09-30"
+    ]
+   ],
+   "expected_note": "기준일 2026-08-31 기준 가장 가까운 과거 9월=2025-09",
+   "kind": "연도 없는 달"
+  },
+  {
+   "id": "G013",
+   "report": "W",
+   "question": "9월 신라면 판매액은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-09-01",
+     "2026-09-30"
+    ]
+   ],
+   "expected_note": "2026-09는 27일까지 데이터. 다른 해석: 2025-09(데이터 29~30일 이틀뿐)",
+   "kind": "연도 없는 달"
+  },
+  {
+   "id": "G014",
+   "report": "M",
+   "question": "10월 판매액 알려줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-10-01",
+     "2025-10-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "연도 없는 달"
+  },
+  {
+   "id": "G015",
+   "report": "D",
+   "question": "8월 짜파게티 판매액은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "기준일이 속한 달",
+   "kind": "연도 없는 달"
+  },
+  {
+   "id": "G016",
+   "report": "W",
+   "question": "10월 판매액은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-10-01",
+     "2025-10-31"
+    ]
+   ],
+   "expected_note": "2026-10은 미래",
+   "kind": "연도 없는 달"
+  },
+  {
+   "id": "G017",
+   "report": "M",
+   "question": "12월 신라면 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-12-01",
+     "2025-12-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "연도 없는 달"
+  },
+  {
+   "id": "G018",
+   "report": "D",
+   "question": "1월 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-01-01",
+     "2026-01-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "연도 없는 달"
+  },
+  {
+   "id": "G019",
+   "report": "W",
+   "question": "3 월 신라면 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "숫자와 '월' 사이 공백",
+   "kind": "오타성"
+  },
+  {
+   "id": "G020",
+   "report": "M",
+   "question": "칠월 신라면 판매액은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ],
+   "expected_note": "한글 숫자 월",
+   "kind": "한글 월"
+  },
+  {
+   "id": "G021",
+   "report": "D",
+   "question": "시월 판매액은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-10-01",
+     "2025-10-31"
+    ]
+   ],
+   "expected_note": "한글 숫자 월",
+   "kind": "한글 월"
+  },
+  {
+   "id": "G022",
+   "report": "W",
+   "question": "11월 너구리 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-11-01",
+     "2025-11-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "연도 없는 달"
+  },
+  {
+   "id": "G023",
+   "report": "D",
+   "question": "3월부터 5월까지 신라면 판매액은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-05-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "달 범위"
+  },
+  {
+   "id": "G024",
+   "report": "M",
+   "question": "3·4월 진라면 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-04-30"
+    ]
+   ],
+   "expected_note": "연속 두 달이라 하나의 범위. 각 달 따로 볼 수도",
+   "kind": "달 나열"
+  },
+  {
+   "id": "G025",
+   "report": "W",
+   "question": "3월~5월 신라면 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-05-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "달 범위"
+  },
+  {
+   "id": "G026",
+   "report": "D",
+   "question": "3월에서 5월 사이 판매 추이",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-05-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "달 범위"
+  },
+  {
+   "id": "G027",
+   "report": "M",
+   "question": "11월부터 2월까지 판매액은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-11-01",
+     "2026-02-28"
+    ]
+   ],
+   "expected_note": "연도 걸침",
+   "kind": "달 범위"
+  },
+  {
+   "id": "G028",
+   "report": "D",
+   "question": "작년 10월부터 올해 3월까지 신라면 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-10-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "달 범위"
+  },
+  {
+   "id": "G029",
+   "report": "M",
+   "question": "1, 3, 5월 판매액 비교해줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-01-01",
+     "2026-01-31"
+    ],
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ],
+    [
+     "M",
+     "2026-05-01",
+     "2026-05-31"
+    ]
+   ],
+   "expected_note": "떨어진 달 나열은 각각",
+   "kind": "달 나열"
+  },
+  {
+   "id": "G030",
+   "report": "W",
+   "question": "6~8월 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-06-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "달 범위"
+  },
+  {
+   "id": "G031",
+   "report": "D",
+   "question": "3월, 4월 판매액 각각 알려줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ],
+    [
+     "M",
+     "2026-04-01",
+     "2026-04-30"
+    ]
+   ],
+   "expected_note": "'각각'이라 따로",
+   "kind": "달 나열"
+  },
+  {
+   "id": "G032",
+   "report": "M",
+   "question": "2025년 12월~2026년 2월 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-12-01",
+     "2026-02-28"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "달 범위"
+  },
+  {
+   "id": "G033",
+   "report": "W",
+   "question": "4월부터 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-04-01",
+     "2026-09-30"
+    ]
+   ],
+   "expected_note": "끝은 데이터 끝(2026-09-27)",
+   "kind": "달 범위(열린 끝)"
+  },
+  {
+   "id": "G034",
+   "report": "D",
+   "question": "5월까지 누적 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-01-01",
+     "2026-05-31"
+    ]
+   ],
+   "expected_note": "올해 1월부터로 봄. 다른 해석: 데이터 시작 2025-09부터 — 해석이 갈려 따로 셈(15차 검토)",
+   "kind": "달 범위(열린 시작)(애매)"
+  },
+  {
+   "id": "G035",
+   "report": "M",
+   "question": "3월~4월~5월 신라면",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-05-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "달 범위"
+  },
+  {
+   "id": "G036",
+   "report": "W",
+   "question": "2월이랑 3월 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-02-01",
+     "2026-02-28"
+    ],
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "비교로 볼지 합칠지 애매. 합치면 2026-02~03 하나",
+   "kind": "달 나열"
+  },
+  {
+   "id": "G037",
+   "report": "D",
+   "question": "1Q 신라면 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "분기"
+  },
+  {
+   "id": "G038",
+   "report": "M",
+   "question": "2분기 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "분기"
+  },
+  {
+   "id": "G039",
+   "report": "W",
+   "question": "3분기 판매액은?",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-07-01",
+     "2026-09-30"
+    ]
+   ],
+   "expected_note": "2026 Q3, 데이터는 09-27까지. 2025 Q3는 범위 밖",
+   "kind": "분기"
+  },
+  {
+   "id": "G040",
+   "report": "D",
+   "question": "4분기 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2025-10-01",
+     "2025-12-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "분기"
+  },
+  {
+   "id": "G041",
+   "report": "M",
+   "question": "상반기 신라면 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2026-01-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "반기"
+  },
+  {
+   "id": "G042",
+   "report": "W",
+   "question": "H1 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2026-01-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "반기"
+  },
+  {
+   "id": "G043",
+   "report": "D",
+   "question": "하반기 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2025-07-01",
+     "2025-12-31"
+    ]
+   ],
+   "expected_note": "마지막으로 끝난 하반기=2025 H2(데이터 9~12월만). 다른 해석: 2026 H2(7~8월만)",
+   "kind": "반기"
+  },
+  {
+   "id": "G044",
+   "report": "M",
+   "question": "2025년 4분기 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2025-10-01",
+     "2025-12-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "분기"
+  },
+  {
+   "id": "G045",
+   "report": "W",
+   "question": "26년 1분기",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "분기"
+  },
+  {
+   "id": "G046",
+   "report": "M",
+   "question": "1사분기 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "분기"
+  },
+  {
+   "id": "G047",
+   "report": "D",
+   "question": "Q2 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "분기"
+  },
+  {
+   "id": "G048",
+   "report": "W",
+   "question": "2026 2Q 신라면",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "분기"
+  },
+  {
+   "id": "G049",
+   "report": "M",
+   "question": "작년 하반기 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2025-07-01",
+     "2025-12-31"
+    ]
+   ],
+   "expected_note": "데이터는 2025-09부터라 일부만",
+   "kind": "반기"
+  },
+  {
+   "id": "G050",
+   "report": "D",
+   "question": "1분기 대비 2분기 판매액 증감",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ],
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "분기 비교"
+  },
+  {
+   "id": "G051",
+   "report": "W",
+   "question": "상반기와 하반기 비교",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2026-01-01",
+     "2026-06-30"
+    ],
+    [
+     "H",
+     "2026-07-01",
+     "2026-12-31"
+    ]
+   ],
+   "expected_note": "같은 해로 봄, 2026 H2는 09-27까지. 다른 해석: 2025 H2",
+   "kind": "반기 비교"
+  },
+  {
+   "id": "G052",
+   "report": "M",
+   "question": "1H 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2026-01-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "반기"
+  },
+  {
+   "id": "G053",
+   "report": "M",
+   "question": "2026년 상반기 대비 2025년 하반기",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2026-01-01",
+     "2026-06-30"
+    ],
+    [
+     "H",
+     "2025-07-01",
+     "2025-12-31"
+    ]
+   ],
+   "expected_note": "2025 H2 일부만 데이터",
+   "kind": "반기 비교"
+  },
+  {
+   "id": "G054",
+   "report": "D",
+   "question": "2분기 중 신라면 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "분기"
+  },
+  {
+   "id": "G055",
+   "report": "W",
+   "question": "분기별 판매 추이",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "특정 기간 아님(리포트 전체를 분기로 나눔)",
+   "kind": "분기(기간 없음)"
+  },
+  {
+   "id": "G056",
+   "report": "W",
+   "question": "2026년 12주차 신라면 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-16",
+     "2026-03-22"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "주차(연도)"
+  },
+  {
+   "id": "G057",
+   "report": "W",
+   "question": "12주차 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-16",
+     "2026-03-22"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "주차"
+  },
+  {
+   "id": "G058",
+   "report": "W",
+   "question": "40주차 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2025-09-29",
+     "2025-10-05"
+    ]
+   ],
+   "expected_note": "2026-W40은 미래, 2025-W40(09-29~10-05)이 데이터 첫 주",
+   "kind": "주차"
+  },
+  {
+   "id": "G059",
+   "report": "W",
+   "question": "39주차 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-21",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "데이터 마지막 주",
+   "kind": "주차"
+  },
+  {
+   "id": "G060",
+   "report": "W",
+   "question": "W12 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-16",
+     "2026-03-22"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "주차(W표기)"
+  },
+  {
+   "id": "G061",
+   "report": "W",
+   "question": "wk12 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-16",
+     "2026-03-22"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "주차(wk표기)"
+  },
+  {
+   "id": "G062",
+   "report": "W",
+   "question": "12주 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-16",
+     "2026-03-22"
+    ]
+   ],
+   "expected_note": "12주차로 봄. 다른 해석: 최근 12주(2026-07-06~09-27)",
+   "kind": "주차(애매)"
+  },
+  {
+   "id": "G063",
+   "report": "W",
+   "question": "올해 10번째 주 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-02",
+     "2026-03-08"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "N번째 주"
+  },
+  {
+   "id": "G064",
+   "report": "W",
+   "question": "3월 둘째 주 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-09",
+     "2026-03-15"
+    ]
+   ],
+   "expected_note": "3/1이 일요일이라 그 주는 2월 주로 봄. 다른 해석: 1일 포함 주를 첫째 주로 하면 03-02~03-08",
+   "kind": "월 N째 주"
+  },
+  {
+   "id": "G065",
+   "report": "W",
+   "question": "5월 첫째 주 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-05-04",
+     "2026-05-10"
+    ]
+   ],
+   "expected_note": "5/1이 금요일이라 목요일 기준이면 5/4 시작. 다른 해석: 04-27~05-03",
+   "kind": "월 N째 주"
+  },
+  {
+   "id": "G066",
+   "report": "W",
+   "question": "2026년 1주차",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2025-12-29",
+     "2026-01-04"
+    ]
+   ],
+   "expected_note": "ISO 1주차는 2025-12-29 시작",
+   "kind": "주차(연도)"
+  },
+  {
+   "id": "G067",
+   "report": "W",
+   "question": "2025년 52주차 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2025-12-22",
+     "2025-12-28"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "주차(연도)"
+  },
+  {
+   "id": "G068",
+   "report": "W",
+   "question": "12주차부터 15주차까지",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-16",
+     "2026-04-12"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "주차 범위"
+  },
+  {
+   "id": "G069",
+   "report": "W",
+   "question": "12주차와 13주차 비교",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-16",
+     "2026-03-22"
+    ],
+    [
+     "W",
+     "2026-03-23",
+     "2026-03-29"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "주차 비교"
+  },
+  {
+   "id": "G070",
+   "report": "W",
+   "question": "8월 마지막 주 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-08-24",
+     "2026-08-30"
+    ]
+   ],
+   "expected_note": "8/31(월)~9/6 주는 목요일이 9월이라 9월 주. 다른 해석: 08-31~09-06",
+   "kind": "월 마지막 주"
+  },
+  {
+   "id": "G071",
+   "report": "D",
+   "question": "12주차 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-16",
+     "2026-03-22"
+    ]
+   ],
+   "expected_note": "일간 리포트도 주로 묶을 수 있음",
+   "kind": "주차(일간 리포트)"
+  },
+  {
+   "id": "G072",
+   "report": "W",
+   "question": "2026-W20 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-05-11",
+     "2026-05-17"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "주차(ISO표기)"
+  },
+  {
+   "id": "G073",
+   "report": "W",
+   "question": "20주차 대비 21주차 신라면",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-05-11",
+     "2026-05-17"
+    ],
+    [
+     "W",
+     "2026-05-18",
+     "2026-05-24"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "주차 비교"
+  },
+  {
+   "id": "G074",
+   "report": "W",
+   "question": "이번 달 첫째 주 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-08-31",
+     "2026-09-06"
+    ]
+   ],
+   "expected_note": "이번 달=2026-09, 9/1(화) 포함 주",
+   "kind": "월 N째 주"
+  },
+  {
+   "id": "G075",
+   "report": "M",
+   "question": "12주차 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-16",
+     "2026-03-22"
+    ]
+   ],
+   "expected_note": "월간 리포트라 주 단위 불가. 3월로 바꿔 볼 수는 있음",
+   "kind": "주차(월간 리포트)"
+  },
+  {
+   "id": "G076",
+   "report": "W",
+   "question": "제12주 판매",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-16",
+     "2026-03-22"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "주차"
+  },
+  {
+   "id": "G077",
+   "report": "W",
+   "question": "2026년 5번째 주",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-01-26",
+     "2026-02-01"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "N번째 주"
+  },
+  {
+   "id": "G078",
+   "report": "D",
+   "question": "3월 15일 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-15",
+     "2026-03-15"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "날짜"
+  },
+  {
+   "id": "G079",
+   "report": "D",
+   "question": "3/15 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-15",
+     "2026-03-15"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "날짜(슬래시)"
+  },
+  {
+   "id": "G080",
+   "report": "D",
+   "question": "2026.3.15 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-15",
+     "2026-03-15"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "날짜(점)"
+  },
+  {
+   "id": "G081",
+   "report": "D",
+   "question": "15일 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-15",
+     "2026-08-15"
+    ]
+   ],
+   "expected_note": "기준월(2026-08)의 15일",
+   "kind": "날짜(일만)"
+  },
+  {
+   "id": "G082",
+   "report": "D",
+   "question": "3월 초 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-01",
+     "2026-03-10"
+    ]
+   ],
+   "expected_note": "초=1~10일로 봄",
+   "kind": "월 초·중·말"
+  },
+  {
+   "id": "G083",
+   "report": "D",
+   "question": "3월 중순 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-11",
+     "2026-03-20"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "월 초·중·말"
+  },
+  {
+   "id": "G084",
+   "report": "D",
+   "question": "3월 말 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-21",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "말=21~말일. 다른 해석: 마지막 주",
+   "kind": "월 초·중·말"
+  },
+  {
+   "id": "G085",
+   "report": "D",
+   "question": "2026-03-15 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-15",
+     "2026-03-15"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "날짜(ISO)"
+  },
+  {
+   "id": "G086",
+   "report": "D",
+   "question": "3월15일부터 3월21일까지",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-15",
+     "2026-03-21"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "날짜 범위"
+  },
+  {
+   "id": "G087",
+   "report": "D",
+   "question": "3/1~3/7 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-01",
+     "2026-03-07"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "날짜 범위"
+  },
+  {
+   "id": "G088",
+   "report": "D",
+   "question": "12월 25일 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2025-12-25",
+     "2025-12-25"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "날짜"
+  },
+  {
+   "id": "G089",
+   "report": "D",
+   "question": "10월 1일 ~ 10월 7일 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2025-10-01",
+     "2025-10-07"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "날짜 범위"
+  },
+  {
+   "id": "G090",
+   "report": "D",
+   "question": "2월 29일 판매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "2026년엔 2월 29일 없음(존재하지 않는 날짜)",
+   "kind": "날짜(없는 날)"
+  },
+  {
+   "id": "G091",
+   "report": "W",
+   "question": "3월 15일 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-09",
+     "2026-03-15"
+    ]
+   ],
+   "expected_note": "주간 리포트라 그 날이 속한 주 — 한우현 11-28 결정 3로 확정",
+   "kind": "날짜(주간 리포트)"
+  },
+  {
+   "id": "G092",
+   "report": "M",
+   "question": "3월 15일 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-15",
+     "2026-03-15"
+    ]
+   ],
+   "expected_note": "월간 리포트라 일 단위 불가. 3월로 볼 수 있음",
+   "kind": "날짜(월간 리포트)"
+  },
+  {
+   "id": "G093",
+   "report": "D",
+   "question": "26.3.15 판매",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-15",
+     "2026-03-15"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "날짜(두자리연도)"
+  },
+  {
+   "id": "G094",
+   "report": "D",
+   "question": "20260315 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-15",
+     "2026-03-15"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "날짜(8자리)"
+  },
+  {
+   "id": "G095",
+   "report": "D",
+   "question": "8월 1일부터 오늘까지",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "날짜 범위(상대 끝)"
+  },
+  {
+   "id": "G096",
+   "report": "D",
+   "question": "지난 15일 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-15",
+     "2026-08-15"
+    ]
+   ],
+   "expected_note": "그달 15일로 봄. 다른 해석: 최근 15일 — 해석이 갈려 따로 셈(15차 검토)",
+   "kind": "날짜(일만)(애매)"
+  },
+  {
+   "id": "G097",
+   "report": "D",
+   "question": "9월 말 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2025-09-21",
+     "2025-09-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "월 초·중·말"
+  },
+  {
+   "id": "G098",
+   "report": "W",
+   "question": "4월 초 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-30",
+     "2026-04-12"
+    ]
+   ],
+   "expected_note": "초=1~10일이 걸친 주. 다른 해석: 4월 첫째 주(04-06~04-12) 또는 03-30~04-05",
+   "kind": "월 초·중·말(주간)"
+  },
+  {
+   "id": "G099",
+   "report": "D",
+   "question": "3월 15일과 3월 22일 비교",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-15",
+     "2026-03-15"
+    ],
+    [
+     "D",
+     "2026-03-22",
+     "2026-03-22"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "날짜 비교"
+  },
+  {
+   "id": "G100",
+   "report": "D",
+   "question": "지난달 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ],
+   "expected_note": "기준일 2026-08-31이 속한 8월이 이번 달. 다른 해석: 8월이 마감됐으니 8월 — 한우현 11-28 결정 2로 확정",
+   "kind": "상대 달"
+  },
+  {
+   "id": "G101",
+   "report": "W",
+   "question": "지난달 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "한우현 11-28 결정 2로 확정",
+   "kind": "상대 달"
+  },
+  {
+   "id": "G102",
+   "report": "M",
+   "question": "저번 달 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ],
+   "expected_note": "다른 해석: 마지막 마감월 8월 — 한우현 11-28 결정 2로 확정",
+   "kind": "상대 달"
+  },
+  {
+   "id": "G103",
+   "report": "D",
+   "question": "이번 달 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "상대 달"
+  },
+  {
+   "id": "G104",
+   "report": "W",
+   "question": "이번 달 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-09-01",
+     "2026-09-30"
+    ]
+   ],
+   "expected_note": "데이터는 09-27까지",
+   "kind": "상대 달"
+  },
+  {
+   "id": "G105",
+   "report": "M",
+   "question": "전월 대비 증감",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ],
+   "expected_note": "마지막 달 vs 그 전달",
+   "kind": "상대 달 비교"
+  },
+  {
+   "id": "G106",
+   "report": "D",
+   "question": "직전 3개월 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-06-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "기준일이 말일이라 8월 포함. 다른 해석: 5~7월",
+   "kind": "상대 N개월"
+  },
+  {
+   "id": "G107",
+   "report": "M",
+   "question": "최근 3개월",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-06-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "상대 N개월"
+  },
+  {
+   "id": "G108",
+   "report": "D",
+   "question": "최근 한 달 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "다른 해석: 30일(08-02~08-31)",
+   "kind": "상대 한 달"
+  },
+  {
+   "id": "G109",
+   "report": "M",
+   "question": "최근 두 달",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "상대 N개월"
+  },
+  {
+   "id": "G110",
+   "report": "W",
+   "question": "최근 한 달",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-08-31",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "최근 4주로 봄. 다른 해석: 2026-09 월",
+   "kind": "상대 한 달(주간)"
+  },
+  {
+   "id": "G111",
+   "report": "D",
+   "question": "지난 분기 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "이번 분기 Q3. 다른 해석 없음에 가까움",
+   "kind": "상대 분기"
+  },
+  {
+   "id": "G112",
+   "report": "W",
+   "question": "지난 분기",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "Q3가 거의 끝났지만 진행 중으로 봄. 다른 해석: Q3",
+   "kind": "상대 분기"
+  },
+  {
+   "id": "G113",
+   "report": "M",
+   "question": "올 상반기",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2026-01-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "상대 반기"
+  },
+  {
+   "id": "G114",
+   "report": "D",
+   "question": "작년 이맘때 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-08-01",
+     "2025-08-31"
+    ]
+   ],
+   "expected_note": "범위 밖. 이맘때=작년 같은 달로 봄(2025-08 말 일주일로도 볼 수 있음)",
+   "kind": "작년 이맘때"
+  },
+  {
+   "id": "G115",
+   "report": "W",
+   "question": "작년 이맘때 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2025-09-22",
+     "2025-09-28"
+    ]
+   ],
+   "expected_note": "범위 밖(2025-09-22~28). 데이터 첫 주 직전 주",
+   "kind": "작년 이맘때"
+  },
+  {
+   "id": "G116",
+   "report": "M",
+   "question": "전년 동월 대비",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2025-08-01",
+     "2025-08-31"
+    ]
+   ],
+   "expected_note": "2025-08 범위 밖",
+   "kind": "전년 동월"
+  },
+  {
+   "id": "G117",
+   "report": "W",
+   "question": "전년 동기 대비 신라면 판매",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2025-09-29",
+     "2026-09-27"
+    ],
+    [
+     "W",
+     "2024-09-30",
+     "2025-09-28"
+    ]
+   ],
+   "expected_note": "기간 지정 없어 리포트 전체 vs 1년 전(범위 밖). 다른 해석: 최근 주 vs 작년 같은 주 — 한우현 11-28 결정 5로 확정",
+   "kind": "전년 동기"
+  },
+  {
+   "id": "G118",
+   "report": "D",
+   "question": "어제 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-30",
+     "2026-08-30"
+    ]
+   ],
+   "expected_note": "기준일=오늘. 다른 해석: 마지막 데이터 날 08-31",
+   "kind": "상대 일"
+  },
+  {
+   "id": "G119",
+   "report": "D",
+   "question": "최근 일주일",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-25",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "상대 일주일"
+  },
+  {
+   "id": "G120",
+   "report": "W",
+   "question": "최근 2주",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-14",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "상대 N주"
+  },
+  {
+   "id": "G121",
+   "report": "W",
+   "question": "지난 한 주",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-21",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "마지막 완결 주. 다른 해석: 09-14~09-20",
+   "kind": "상대 주"
+  },
+  {
+   "id": "G122",
+   "report": "D",
+   "question": "지난주 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-08-24",
+     "2026-08-30"
+    ]
+   ],
+   "expected_note": "기준일 08-31(월)이 이번 주 시작. 다른 해석: 최근 7일",
+   "kind": "상대 주"
+  },
+  {
+   "id": "G123",
+   "report": "W",
+   "question": "이번 주 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-21",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "상대 주"
+  },
+  {
+   "id": "G124",
+   "report": "D",
+   "question": "오늘 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-31",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "상대 일"
+  },
+  {
+   "id": "G125",
+   "report": "M",
+   "question": "올해 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-01-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "'올해' = 1월부터 데이터 끝까지(한우현 11-28 결정 1)",
+   "kind": "상대 연"
+  },
+  {
+   "id": "G126",
+   "report": "D",
+   "question": "작년 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "Y",
+     "2025-01-01",
+     "2025-12-31"
+    ]
+   ],
+   "expected_note": "데이터는 9~12월만",
+   "kind": "상대 연"
+  },
+  {
+   "id": "G127",
+   "report": "W",
+   "question": "최근 1년",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2025-09-29",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "리포트 전체",
+   "kind": "상대 연"
+  },
+  {
+   "id": "G128",
+   "report": "M",
+   "question": "최근 6개월",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "상대 N개월"
+  },
+  {
+   "id": "G129",
+   "report": "D",
+   "question": "그저께 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-29",
+     "2026-08-29"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "상대 일"
+  },
+  {
+   "id": "G130",
+   "report": "W",
+   "question": "지난주 대비 이번 주",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-21",
+     "2026-09-27"
+    ],
+    [
+     "W",
+     "2026-09-14",
+     "2026-09-20"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "상대 주 비교"
+  },
+  {
+   "id": "G131",
+   "report": "M",
+   "question": "지지난달 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-06-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "다른 해석: 7월(지난달=8월로 볼 때) — 한우현 11-28 결정 2로 확정",
+   "kind": "상대 달"
+  },
+  {
+   "id": "G132",
+   "report": "D",
+   "question": "지난 30일",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-02",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "상대 일"
+  },
+  {
+   "id": "G133",
+   "report": "W",
+   "question": "최근 4주",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-08-31",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "상대 N주"
+  },
+  {
+   "id": "G134",
+   "report": "M",
+   "question": "올해 들어 지금까지",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-01-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "YTD(한글)"
+  },
+  {
+   "id": "G135",
+   "report": "D",
+   "question": "작년 동기 대비 올해 1~8월",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-01-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2025-01-01",
+     "2025-08-31"
+    ]
+   ],
+   "expected_note": "2025-01~08 범위 밖",
+   "kind": "전년 동기"
+  },
+  {
+   "id": "G136",
+   "report": "W",
+   "question": "전주 대비",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-21",
+     "2026-09-27"
+    ],
+    [
+     "W",
+     "2026-09-14",
+     "2026-09-20"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "상대 주 비교"
+  },
+  {
+   "id": "G137",
+   "report": "W",
+   "question": "최근 3개월 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-06-29",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "13주로 봄. 다른 해석: 7~9월(M) — 한우현 11-28 결정 4로 확정",
+   "kind": "상대 N개월(주간)"
+  },
+  {
+   "id": "G138",
+   "report": "D",
+   "question": "최근 2주",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-18",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "상대 N주(일간)"
+  },
+  {
+   "id": "G139",
+   "report": "M",
+   "question": "최근 1년 월별 추이",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-09-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "리포트 전체",
+   "kind": "상대 연"
+  },
+  {
+   "id": "G140",
+   "report": "D",
+   "question": "2026-03 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "숫자 꼴"
+  },
+  {
+   "id": "G141",
+   "report": "M",
+   "question": "202603 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "숫자 꼴(6자리)"
+  },
+  {
+   "id": "G142",
+   "report": "D",
+   "question": "26.03 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "숫자 꼴(점)"
+  },
+  {
+   "id": "G143",
+   "report": "W",
+   "question": "'26년 3월 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "숫자 꼴(아포스트로피)"
+  },
+  {
+   "id": "G144",
+   "report": "M",
+   "question": "2026/03 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "숫자 꼴(슬래시)"
+  },
+  {
+   "id": "G145",
+   "report": "M",
+   "question": "2025.12 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-12-01",
+     "2025-12-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "숫자 꼴(점)"
+  },
+  {
+   "id": "G146",
+   "report": "W",
+   "question": "2026W12 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-16",
+     "2026-03-22"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "숫자 꼴(주)"
+  },
+  {
+   "id": "G147",
+   "report": "D",
+   "question": "25.11월 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-11-01",
+     "2025-11-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "숫자 꼴(혼합)"
+  },
+  {
+   "id": "G148",
+   "report": "D",
+   "question": "Mar 2026 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "영어"
+  },
+  {
+   "id": "G149",
+   "report": "M",
+   "question": "YTD 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-01-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "영어 YTD"
+  },
+  {
+   "id": "G150",
+   "report": "D",
+   "question": "MTD 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "영어 MTD"
+  },
+  {
+   "id": "G151",
+   "report": "W",
+   "question": "last month 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "한우현 11-28 결정 2로 확정",
+   "kind": "영어"
+  },
+  {
+   "id": "G152",
+   "report": "M",
+   "question": "March 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "영어"
+  },
+  {
+   "id": "G153",
+   "report": "D",
+   "question": "last week 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-08-24",
+     "2026-08-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "영어"
+  },
+  {
+   "id": "G154",
+   "report": "W",
+   "question": "QTD 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-06-29",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "2026 Q3 시작(7/1 포함 주)~데이터 끝",
+   "kind": "영어 QTD"
+  },
+  {
+   "id": "G155",
+   "report": "M",
+   "question": "1H 2026 vs 2H 2025",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2026-01-01",
+     "2026-06-30"
+    ],
+    [
+     "H",
+     "2025-07-01",
+     "2025-12-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "영어 비교"
+  },
+  {
+   "id": "G156",
+   "report": "D",
+   "question": "Q1 vs Q2",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ],
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "영어 비교"
+  },
+  {
+   "id": "G157",
+   "report": "W",
+   "question": "L4W 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-08-31",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "Last 4 Weeks",
+   "kind": "영어 L4W"
+  },
+  {
+   "id": "G158",
+   "report": "W",
+   "question": "L52W 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2025-09-29",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "Last 52 Weeks",
+   "kind": "영어 L52W"
+  },
+  {
+   "id": "G159",
+   "report": "W",
+   "question": "YoY 성장률",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2025-09-29",
+     "2026-09-27"
+    ],
+    [
+     "W",
+     "2024-09-30",
+     "2025-09-28"
+    ]
+   ],
+   "expected_note": "전년 52주 범위 밖 — 한우현 11-28 결정 5로 확정",
+   "kind": "영어 YoY"
+  },
+  {
+   "id": "G160",
+   "report": "W",
+   "question": "YTD 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2025-12-29",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "ISO 2026-W01(12-29 시작)부터. 다른 해석: 2026-01-01부터",
+   "kind": "영어 YTD"
+  },
+  {
+   "id": "G161",
+   "report": "W",
+   "question": "MTD",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-08-31",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "9월 주(9/1 포함 주부터). 다른 해석: D 09-01~09-27",
+   "kind": "영어 MTD"
+  },
+  {
+   "id": "G162",
+   "report": "D",
+   "question": "Aug 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "영어"
+  },
+  {
+   "id": "G163",
+   "report": "D",
+   "question": "작년 3월 대비 올해 3월",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ],
+    [
+     "M",
+     "2025-03-01",
+     "2025-03-31"
+    ]
+   ],
+   "expected_note": "2025-03 범위 밖",
+   "kind": "두 기간 비교"
+  },
+  {
+   "id": "G164",
+   "report": "M",
+   "question": "1분기와 2분기 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ],
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "두 기간 비교"
+  },
+  {
+   "id": "G165",
+   "report": "D",
+   "question": "전년 대비 판매액 증감",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2025-09-01",
+     "2026-08-31"
+    ],
+    [
+     "D",
+     "2024-09-01",
+     "2025-08-31"
+    ]
+   ],
+   "expected_note": "기간 지정 없어 리포트 전체 vs 1년 전(범위 밖). 다른 해석: 2026년 vs 2025년 — 한우현 11-28 결정 5로 확정",
+   "kind": "전년 대비"
+  },
+  {
+   "id": "G166",
+   "report": "W",
+   "question": "3월과 4월 비교",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ],
+    [
+     "M",
+     "2026-04-01",
+     "2026-04-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "두 기간 비교"
+  },
+  {
+   "id": "G167",
+   "report": "M",
+   "question": "7월 대비 8월 성장률",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "두 기간 비교"
+  },
+  {
+   "id": "G168",
+   "report": "W",
+   "question": "올해 상반기 vs 작년 상반기",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2026-01-01",
+     "2026-06-30"
+    ],
+    [
+     "H",
+     "2025-01-01",
+     "2025-06-30"
+    ]
+   ],
+   "expected_note": "2025 H1 범위 밖",
+   "kind": "두 기간 비교"
+  },
+  {
+   "id": "G169",
+   "report": "D",
+   "question": "10월이랑 11월 중 어디가 더 팔렸어?",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-10-01",
+     "2025-10-31"
+    ],
+    [
+     "M",
+     "2025-11-01",
+     "2025-11-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "두 기간 비교"
+  },
+  {
+   "id": "G170",
+   "report": "M",
+   "question": "작년 12월과 올해 6월",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-12-01",
+     "2025-12-31"
+    ],
+    [
+     "M",
+     "2026-06-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "두 기간 비교"
+  },
+  {
+   "id": "G171",
+   "report": "D",
+   "question": "신라면 3개입 판매액은?",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "3개입은 포장 단위",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G172",
+   "report": "M",
+   "question": "진라면 120g 매출은?",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "중량",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G173",
+   "report": "W",
+   "question": "판매액 2위 브랜드는?",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "순위",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G174",
+   "report": "D",
+   "question": "상위 3개 브랜드 판매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "개수",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G175",
+   "report": "M",
+   "question": "7일장 행사 판매 효과",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "행사명",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G176",
+   "report": "W",
+   "question": "4개사 점유율",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "제조사 수",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G177",
+   "report": "D",
+   "question": "2+1 행사 상품 판매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "행사 유형",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G178",
+   "report": "M",
+   "question": "육개장 사발면 86g 5개입 판매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "중량·포장",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G179",
+   "report": "W",
+   "question": "신라면 5개입 3월 판매액",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "5개입은 함정, 3월만 기간",
+   "kind": "함정+기간"
+  },
+  {
+   "id": "G180",
+   "report": "D",
+   "question": "24시 편의점 채널 판매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "24시는 시간 아님",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G181",
+   "report": "M",
+   "question": "짜파게티 140g x 5 판매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G182",
+   "report": "W",
+   "question": "1+1 행사 판매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G183",
+   "report": "D",
+   "question": "상위 10개 SKU",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G184",
+   "report": "M",
+   "question": "신라면 블랙 4입 120g 2위 여부",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G185",
+   "report": "W",
+   "question": "컵라면 6개 묶음 12주차 판매",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-16",
+     "2026-03-22"
+    ]
+   ],
+   "expected_note": "6개 묶음은 함정",
+   "kind": "함정+기간"
+  },
+  {
+   "id": "G186",
+   "report": "D",
+   "question": "3세대 신제품 판매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G187",
+   "report": "M",
+   "question": "1인 가구 구매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G188",
+   "report": "D",
+   "question": "30대 고객 구매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "연령대",
+   "kind": "함정 숫자"
+  },
+  {
+   "id": "G189",
+   "report": "M",
+   "question": "3월 출시 3개입 신상품 판매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "'3월 출시'는 출시 시점 — 기간 없음(11차 M5 — 한우현 '권장 안'). 판매월로 읽는 해석도 있어 애매로 따로 셈",
+   "kind": "함정+기간(애매)"
+  },
+  {
+   "id": "G190",
+   "report": "D",
+   "question": "출시 후 3개월 판매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "출시일 모름",
+   "kind": "출시·행사"
+  },
+  {
+   "id": "G191",
+   "report": "M",
+   "question": "추석 기간 판매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "행사 기간. 참고: 2025 추석 연휴 10-03~10-09",
+   "kind": "출시·행사"
+  },
+  {
+   "id": "G192",
+   "report": "W",
+   "question": "여름 시즌 판매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "시즌. 6~8월로 볼 수도",
+   "kind": "출시·행사"
+  },
+  {
+   "id": "G193",
+   "report": "D",
+   "question": "설 연휴 판매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "참고: 2026 설 연휴 02-16~02-18",
+   "kind": "출시·행사"
+  },
+  {
+   "id": "G194",
+   "report": "W",
+   "question": "신제품 출시 첫 4주 판매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "출시일 모름",
+   "kind": "출시·행사"
+  },
+  {
+   "id": "G195",
+   "report": "M",
+   "question": "행사 기간 동안 판매액",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "",
+   "kind": "출시·행사"
+  },
+  {
+   "id": "G196",
+   "report": "D",
+   "question": "빼빼로데이 전후 판매",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "11-11 전후로 볼 수도",
+   "kind": "출시·행사"
+  },
+  {
+   "id": "G197",
+   "report": "W",
+   "question": "겨울 성수기 판매",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "12~2월로 볼 수도",
+   "kind": "출시·행사"
+  },
+  {
+   "id": "G198",
+   "report": "D",
+   "question": "신라면 판매액은?",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "리포트 전체 기간",
+   "kind": "기간 없음"
+  },
+  {
+   "id": "G199",
+   "report": "W",
+   "question": "농심 점유율 알려줘",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "",
+   "kind": "기간 없음"
+  },
+  {
+   "id": "G200",
+   "report": "M",
+   "question": "진라면 판매 추이",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "",
+   "kind": "기간 없음"
+  },
+  {
+   "id": "G201",
+   "report": "D",
+   "question": "가장 많이 팔린 라면은?",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "",
+   "kind": "기간 없음"
+  },
+  {
+   "id": "G202",
+   "report": "W",
+   "question": "월별 판매 추이",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "",
+   "kind": "기간 없음"
+  },
+  {
+   "id": "G203",
+   "report": "D",
+   "question": "그럼 11월은?",
+   "previous_question": "2025년 10월 신라면 판매액은?",
+   "expected": [
+    [
+     "M",
+     "2025-11-01",
+     "2025-11-30"
+    ]
+   ],
+   "expected_note": "앞 질문 연도(2025) 이음",
+   "kind": "후속"
+  },
+  {
+   "id": "G204",
+   "report": "D",
+   "question": "1월은?",
+   "previous_question": "2025년 12월 신라면 판매액은?",
+   "expected": [
+    [
+     "M",
+     "2026-01-01",
+     "2026-01-31"
+    ]
+   ],
+   "expected_note": "이어지는 달로 2026. 연도 그대로 이으면 2025-01(범위 밖)",
+   "kind": "후속(연도 넘김)"
+  },
+  {
+   "id": "G205",
+   "report": "W",
+   "question": "5월은?",
+   "previous_question": "2026년 3월 진라면 판매액은?",
+   "expected": [
+    [
+     "M",
+     "2026-05-01",
+     "2026-05-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "후속"
+  },
+  {
+   "id": "G206",
+   "report": "M",
+   "question": "그 전달은?",
+   "previous_question": "2025년 11월 너구리 매출은?",
+   "expected": [
+    [
+     "M",
+     "2025-10-01",
+     "2025-10-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "후속(상대)"
+  },
+  {
+   "id": "G207",
+   "report": "W",
+   "question": "다음 주는?",
+   "previous_question": "2026년 12주차 판매액",
+   "expected": [
+    [
+     "W",
+     "2026-03-23",
+     "2026-03-29"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "후속(상대)"
+  },
+  {
+   "id": "G208",
+   "report": "D",
+   "question": "그럼 올해 같은 달은?",
+   "previous_question": "작년 10월 판매액",
+   "expected": [
+    [
+     "M",
+     "2026-10-01",
+     "2026-10-31"
+    ]
+   ],
+   "expected_note": "범위 밖(데이터 2026-08까지)",
+   "kind": "후속"
+  },
+  {
+   "id": "G209",
+   "report": "M",
+   "question": "2분기는?",
+   "previous_question": "2026년 1분기 판매액",
+   "expected": [
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "후속"
+  },
+  {
+   "id": "G210",
+   "report": "D",
+   "question": "16일은?",
+   "previous_question": "3월 15일 판매액",
+   "expected": [
+    [
+     "D",
+     "2026-03-16",
+     "2026-03-16"
+    ]
+   ],
+   "expected_note": "앞 질문의 달 이음",
+   "kind": "후속"
+  },
+  {
+   "id": "G211",
+   "report": "W",
+   "question": "그럼 3분기는?",
+   "previous_question": "2025년 4분기 판매액",
+   "expected": [
+    [
+     "Q",
+     "2025-07-01",
+     "2025-09-30"
+    ]
+   ],
+   "expected_note": "연도 이음, 대부분 범위 밖(데이터 09-29부터). 다른 해석: 2026 Q3 (채점 ⑦ 대로 NIQ 배정 주로 바꾸면 모두 범위 밖이 될 수 있음 — NIQ 달력 미확인, 추측)",
+   "kind": "후속"
+  },
+  {
+   "id": "G212",
+   "report": "M",
+   "question": "전년 동월은?",
+   "previous_question": "2026년 3월 신라면 매출",
+   "expected": [
+    [
+     "M",
+     "2025-03-01",
+     "2025-03-31"
+    ]
+   ],
+   "expected_note": "범위 밖",
+   "kind": "후속"
+  },
+  {
+   "id": "G213",
+   "report": "D",
+   "question": "같은 기간 진라면은?",
+   "previous_question": "2025년 11월 신라면 판매액",
+   "expected": [
+    [
+     "M",
+     "2025-11-01",
+     "2025-11-30"
+    ]
+   ],
+   "expected_note": "앞 기간 그대로",
+   "kind": "후속(같은 기간)"
+  },
+  {
+   "id": "G214",
+   "report": "W",
+   "question": "그 다음 달이랑 비교해줘",
+   "previous_question": "2026년 5월 판매액",
+   "expected": [
+    [
+     "M",
+     "2026-05-01",
+     "2026-05-31"
+    ],
+    [
+     "M",
+     "2026-06-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "후속(비교)"
+  },
+  {
+   "id": "G215",
+   "report": "M",
+   "question": "12월은?",
+   "previous_question": "2025년 10월 판매액",
+   "expected": [
+    [
+     "M",
+     "2025-12-01",
+     "2025-12-31"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "후속"
+  },
+  {
+   "id": "G216",
+   "report": "M",
+   "question": "3월은?",
+   "previous_question": "2025년 9월 판매액",
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "연도 이으면 2025-03(범위 밖)이라 데이터 안의 2026-03으로 봄",
+   "kind": "후속(애매)"
+  },
+  {
+   "id": "G217",
+   "report": "D",
+   "question": "하반기는?",
+   "previous_question": "2026년 상반기 판매액",
+   "expected": [
+    [
+     "H",
+     "2026-07-01",
+     "2026-12-31"
+    ]
+   ],
+   "expected_note": "데이터는 7~8월만",
+   "kind": "후속"
+  },
+  {
+   "id": "G218",
+   "report": "W",
+   "question": "그 전 주는?",
+   "previous_question": "2026년 8월 마지막 주 판매액",
+   "expected": [
+    [
+     "W",
+     "2026-08-17",
+     "2026-08-23"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "후속(상대)"
+  },
+  {
+   "id": "G219",
+   "report": "D",
+   "question": "그 전달은?",
+   "previous_question": "지난달 판매액",
+   "expected": [
+    [
+     "M",
+     "2026-06-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "앞 질문 지난달=7월 기준",
+   "kind": "후속(상대)"
+  },
+  {
+   "id": "G220",
+   "report": "W",
+   "question": "작년은?",
+   "previous_question": "2026년 5월 신라면 판매액",
+   "expected": [
+    [
+     "M",
+     "2025-05-01",
+     "2025-05-31"
+    ]
+   ],
+   "expected_note": "작년 같은 달, 범위 밖",
+   "kind": "후속(전년)"
+  },
+  {
+   "id": "G221",
+   "report": "M",
+   "question": "4월이랑 같이 보여줘",
+   "previous_question": "2026년 3월 판매액",
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ],
+    [
+     "M",
+     "2026-04-01",
+     "2026-04-30"
+    ]
+   ],
+   "expected_note": "",
+   "kind": "후속(추가)"
+  },
+  {
+   "id": "G222",
+   "report": "D",
+   "question": "그럼 말일은?",
+   "previous_question": "2026년 2월 1일 판매액",
+   "expected": [
+    [
+     "D",
+     "2026-02-28",
+     "2026-02-28"
+    ]
+   ],
+   "expected_note": "2026-02 말일",
+   "kind": "후속(날짜)"
+  }
+ ]
+}

@@ -1,0 +1,2353 @@
+{
+ "note": "조회 도구 기간 후보 시험 문항 2차 — 규칙을 보지 않은 출제자가 실무 말투로 만든 150문항(11-28). 말투: MD · 바이어 용어, 구어 · 오타, 기간 둘 이상, 후속 질문(previous_question), 함정 숫자 · 출시 · 행사, 긴 문장, 영어 · 숫자 꼴. 리포트 · 정답 형식은 1차(기간후보_시험문항_222_261128.json)와 같고, 해석은 설계안 5-2 '기간 해석 규칙 표'(정본)를 따름. kind 에 '애매'가 붙은 5문항(H079 · H093 · H100 · H127 · H134)은 출제자 판단 정답 — 따로 셈. 정답 메모(규칙 표와 같음 — 출제 때 적은 해석을 표 번호로 확인): 다른 기간 없는 전년 대비는 리포트 전체 기간 · 1년 전(PR11, 단위는 리포트 단위), W 리포트 '당월 · 이번 달' = data_end 의 달(PR6 — 2026-09-01 ~ 2026-09-27, 데이터 끝에서 자름), D 리포트 '어제' = data_end 하루 전 2026-08-30(PR18). 채점 규칙(11차 검토): ① 분모 = 정답 기간이 데이터 범위와 겹치는 문항, 정답이 모두 범위 밖인 문항은 따로('범위 안 후보가 생기면 틀림' — ②-a 를 막으므로), 함정(정답 [])은 따로(후보가 생기면 오탐) ② 날짜는 데이터 범위로 자른 뒤 비교(데이터 끝을 넘는 달력 끝 '09-30'은 '09-27'과 같게) ③ 단위(M · Y 등)는 비교하지 않음 ④ W 리포트는 시작 · 끝을 주(월 ~ 일)로 맞춰 비교(주 리포트의 '올해 · YTD'가 1월 1일 · 그 주 월요일 어느 쪽이어도 같음) ⑤ 묶음 제약: 표현마다 선택지 하나를 골라 정답이 모두 나와야 맞음(설계안 5-2). 고른 기간에 정답 밖 기간이 섞이면(예: '전월'에 마지막 달까지) '틀린 기간 선택'으로 따로 셈 — 시험 6 켜는 조건 ② ⑥ kind 에 '애매'가 붙은 문항은 따로 셈. ⑦ (12차) W 리포트의 달 · 분기 · 연 정답은 달력 날짜로 적었으나 운영 후보는 NIQ 달 배정 주(설계안 5-7) — 채점 때 정답 달을 NIQ 배정 주로 바꿔 비교. 측정 코드 예: Claude 쪽 기간 해석 점검의 period_measure_llm.py(요청하면 드림)",
+ "cases": [
+  {
+   "id": "H001",
+   "report": "W",
+   "question": "금주 라면 매출 보여줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-21",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "금주=데이터 끝 2026-09-27이 든 주",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H002",
+   "report": "W",
+   "question": "전주비 신장률 알려줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-21",
+     "2026-09-27"
+    ],
+    [
+     "W",
+     "2026-09-14",
+     "2026-09-20"
+    ]
+   ],
+   "expected_note": "금주 대비 전주",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H003",
+   "report": "W",
+   "question": "편의점 스낵 4주 평균 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-08-31",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "최근 4주",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H004",
+   "report": "W",
+   "question": "직전 4주 대비 최근 4주 점유율 변화",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-08-31",
+     "2026-09-27"
+    ],
+    [
+     "W",
+     "2026-08-03",
+     "2026-08-30"
+    ]
+   ],
+   "expected_note": "최근 4주와 그 앞 4주",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H005",
+   "report": "W",
+   "question": "13주 누적 MS 추이",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-06-29",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "최근 13주",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H006",
+   "report": "W",
+   "question": "52주 롤링 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2025-09-29",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "최근 52주=리포트 전체",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H007",
+   "report": "W",
+   "question": "당월 누계 대형마트 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-09-01",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "당월=2026-09, 데이터 끝까지 누계",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H008",
+   "report": "M",
+   "question": "당월 누계 실적",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "당월=데이터 끝 달 2026-08",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H009",
+   "report": "M",
+   "question": "전월비 객단가 변화",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ],
+   "expected_note": "당월(2026-08) 대비 전월(2026-07)",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H010",
+   "report": "D",
+   "question": "전월 매출 실적",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ],
+   "expected_note": "전월=데이터 끝 달의 앞 달",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H011",
+   "report": "M",
+   "question": "상반기 실적 정리해줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2026-01-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "연도 없는 상반기=가장 최근 2026 상반기",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H012",
+   "report": "W",
+   "question": "상반기 MS 실적",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2026-01-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "가장 최근 상반기",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H013",
+   "report": "D",
+   "question": "전년 동기 대비 매출 신장",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2025-09-01",
+     "2026-08-31"
+    ],
+    [
+     "D",
+     "2024-09-01",
+     "2025-08-31"
+    ]
+   ],
+   "expected_note": "다른 기간 없는 전년 대비=리포트 전체와 1년 전",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H014",
+   "report": "W",
+   "question": "연누계 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "Y",
+     "2026-01-01",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "연누계=올해 1월 1일~데이터 끝",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H015",
+   "report": "W",
+   "question": "최근 13주 vs 전년 동기 13주",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-06-29",
+     "2026-09-27"
+    ],
+    [
+     "W",
+     "2025-06-30",
+     "2025-09-28"
+    ]
+   ],
+   "expected_note": "최근 13주와 52주 전 13주",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H016",
+   "report": "M",
+   "question": "직전 분기 실적",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "데이터 끝(2026-08)이 든 3분기의 앞 분기",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H017",
+   "report": "D",
+   "question": "최근 7일 일매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-25",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "데이터 끝 포함 7일",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H018",
+   "report": "D",
+   "question": "지난주 일평균 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-08-24",
+     "2026-08-30"
+    ]
+   ],
+   "expected_note": "데이터 끝 2026-08-31(월)이 든 주의 앞 주",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H019",
+   "report": "M",
+   "question": "당해년도 누계",
+   "previous_question": null,
+   "expected": [
+    [
+     "Y",
+     "2026-01-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "올해 1월 1일~데이터 끝",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H020",
+   "report": "W",
+   "question": "금주 실적 전년 동주 대비",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-21",
+     "2026-09-27"
+    ],
+    [
+     "W",
+     "2025-09-22",
+     "2025-09-28"
+    ]
+   ],
+   "expected_note": "금주와 52주 전 주(범위 밖이어도 그대로)",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H021",
+   "report": "M",
+   "question": "3개월 이동평균 객수",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-06-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "최근 3개월",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H022",
+   "report": "W",
+   "question": "26주 누계 점유율",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-30",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "최근 26주",
+   "kind": "MD말투"
+  },
+  {
+   "id": "H023",
+   "report": "M",
+   "question": "저번달 매출 어땠어",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ],
+   "expected_note": "저번달=2026-07",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H024",
+   "report": "W",
+   "question": "지난 달 점유율",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "W 지난달=2026-08",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H025",
+   "report": "D",
+   "question": "삼월 매출 알려줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "삼월=3월, 가장 최근 2026-03",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H026",
+   "report": "M",
+   "question": "3월달 객수",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "3월달=3월",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H027",
+   "report": "W",
+   "question": "요번주 라면 판매량",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-21",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "요번주=이번 주",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H028",
+   "report": "M",
+   "question": "최근석달 추이",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-06-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "최근 3개월",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H029",
+   "report": "W",
+   "question": "최근석달 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-06-29",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "W 최근 3개월=13주",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H030",
+   "report": "D",
+   "question": "저저번달 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-06-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "지난달(07)의 앞 달",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H031",
+   "report": "W",
+   "question": "저번주 매출 좀",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-14",
+     "2026-09-20"
+    ]
+   ],
+   "expected_note": "지난주",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H032",
+   "report": "D",
+   "question": "올 해 매출 전부 보여줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "Y",
+     "2026-01-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "올 해=올해",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H033",
+   "report": "M",
+   "question": "작년 한해 매출만 보여줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "Y",
+     "2025-01-01",
+     "2025-12-31"
+    ]
+   ],
+   "expected_note": "작년=2025 한 해(범위 밖 포함 그대로)",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H034",
+   "report": "W",
+   "question": "지난주꺼 데이타 뽑아줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-14",
+     "2026-09-20"
+    ]
+   ],
+   "expected_note": "지난주",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H035",
+   "report": "D",
+   "question": "어제 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-30",
+     "2026-08-30"
+    ]
+   ],
+   "expected_note": "오늘=데이터 끝 2026-08-31, 어제=08-30",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H036",
+   "report": "M",
+   "question": "유월 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-06-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "유월=6월",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H037",
+   "report": "W",
+   "question": "칠월달 편의점 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ],
+   "expected_note": "칠월달=7월, 2026-07",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H038",
+   "report": "D",
+   "question": "최근 한달 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "최근 1개월=2026-08",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H039",
+   "report": "M",
+   "question": "최근 반년 객단가",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "최근 6개월",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H040",
+   "report": "W",
+   "question": "최근 두달 판매",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-07-27",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "round(2*52/12)=9주",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H041",
+   "report": "D",
+   "question": "이번달 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "이번달=데이터 끝 달",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H042",
+   "report": "W",
+   "question": "1분기꺼 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "가장 최근 1분기=2026 Q1",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H043",
+   "report": "M",
+   "question": "작년 이맘때 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-08-01",
+     "2025-08-31"
+    ]
+   ],
+   "expected_note": "오늘(2026-08-31)의 1년 전 같은 달",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H044",
+   "report": "W",
+   "question": "지난쥬 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-14",
+     "2026-09-20"
+    ]
+   ],
+   "expected_note": "지난쥬=지난주 오타",
+   "kind": "구어·오타"
+  },
+  {
+   "id": "H045",
+   "report": "M",
+   "question": "3월이랑 4월 비교",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ],
+    [
+     "M",
+     "2026-04-01",
+     "2026-04-30"
+    ]
+   ],
+   "expected_note": "두 달",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H046",
+   "report": "W",
+   "question": "1분기 대비 2분기 MS",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ],
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "2026 Q1, Q2",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H047",
+   "report": "M",
+   "question": "작년 3월 대비 올해 3월",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-03-01",
+     "2025-03-31"
+    ],
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "2025-03(범위 밖)과 2026-03",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H048",
+   "report": "W",
+   "question": "지난주랑 그 전주",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-14",
+     "2026-09-20"
+    ],
+    [
+     "W",
+     "2026-09-07",
+     "2026-09-13"
+    ]
+   ],
+   "expected_note": "지난주와 그 앞 주",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H049",
+   "report": "D",
+   "question": "7월하고 8월 일평균 매출 차이",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ],
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "두 달",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H050",
+   "report": "W",
+   "question": "작년 하반기랑 올해 상반기 비교",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2025-07-01",
+     "2025-12-31"
+    ],
+    [
+     "H",
+     "2026-01-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "2025 H2, 2026 H1",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H051",
+   "report": "D",
+   "question": "1월부터 3월까지 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-01-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "범위 하나: 2026-01~03",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H052",
+   "report": "M",
+   "question": "2025년 12월과 2026년 1월",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-12-01",
+     "2025-12-31"
+    ],
+    [
+     "M",
+     "2026-01-01",
+     "2026-01-31"
+    ]
+   ],
+   "expected_note": "명시 연월 둘",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H053",
+   "report": "W",
+   "question": "최근 4주랑 작년 같은 4주",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-08-31",
+     "2026-09-27"
+    ],
+    [
+     "W",
+     "2025-09-01",
+     "2025-09-28"
+    ]
+   ],
+   "expected_note": "최근 4주와 52주 전",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H054",
+   "report": "D",
+   "question": "지난달이랑 전년 동월 비교",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ],
+    [
+     "M",
+     "2025-07-01",
+     "2025-07-31"
+    ]
+   ],
+   "expected_note": "2026-07과 2025-07",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H055",
+   "report": "M",
+   "question": "작년 4분기와 올해 1분기",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2025-10-01",
+     "2025-12-31"
+    ],
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "2025 Q4, 2026 Q1",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H056",
+   "report": "W",
+   "question": "8월 초랑 8월 말 비교",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-07-27",
+     "2026-08-16"
+    ],
+    [
+     "W",
+     "2026-08-17",
+     "2026-09-06"
+    ]
+   ],
+   "expected_note": "초=1~10일, 말=21~31일이 든 주들",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H057",
+   "report": "D",
+   "question": "3월 초랑 3월 말",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-01",
+     "2026-03-10"
+    ],
+    [
+     "D",
+     "2026-03-21",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "초=1~10일, 말=21~31일",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H058",
+   "report": "M",
+   "question": "올해 상반기랑 작년 상반기",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2026-01-01",
+     "2026-06-30"
+    ],
+    [
+     "H",
+     "2025-01-01",
+     "2025-06-30"
+    ]
+   ],
+   "expected_note": "2026 H1, 2025 H1",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H059",
+   "report": "W",
+   "question": "지난달 대비 이번달",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2026-09-01",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "W 지난달 2026-08, 이번달 2026-09(데이터 끝까지)",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H060",
+   "report": "M",
+   "question": "5월 6월 7월 각각 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-05-01",
+     "2026-05-31"
+    ],
+    [
+     "M",
+     "2026-06-01",
+     "2026-06-30"
+    ],
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ],
+   "expected_note": "세 달",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H061",
+   "report": "D",
+   "question": "올해와 작년 같은 기간",
+   "previous_question": null,
+   "expected": [
+    [
+     "Y",
+     "2026-01-01",
+     "2026-08-31"
+    ],
+    [
+     "Y",
+     "2025-01-01",
+     "2025-08-31"
+    ]
+   ],
+   "expected_note": "올해 YTD와 작년 같은 날짜 구간",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H062",
+   "report": "W",
+   "question": "직전 13주 대비 최근 13주",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-06-29",
+     "2026-09-27"
+    ],
+    [
+     "W",
+     "2026-03-30",
+     "2026-06-28"
+    ]
+   ],
+   "expected_note": "최근 13주와 그 앞 13주",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H063",
+   "report": "M",
+   "question": "2분기 대비 전년 2분기",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ],
+    [
+     "Q",
+     "2025-04-01",
+     "2025-06-30"
+    ]
+   ],
+   "expected_note": "2026 Q2, 2025 Q2",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H064",
+   "report": "D",
+   "question": "8월 15일이랑 8월 22일 비교",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-15",
+     "2026-08-15"
+    ],
+    [
+     "D",
+     "2026-08-22",
+     "2026-08-22"
+    ]
+   ],
+   "expected_note": "두 날짜",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H065",
+   "report": "W",
+   "question": "3월 15일 주랑 4월 15일 주",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-09",
+     "2026-03-15"
+    ],
+    [
+     "W",
+     "2026-04-13",
+     "2026-04-19"
+    ]
+   ],
+   "expected_note": "각 날짜가 든 주",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H066",
+   "report": "M",
+   "question": "1월 대비 8월",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-01-01",
+     "2026-01-31"
+    ],
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "두 달",
+   "kind": "복수기간"
+  },
+  {
+   "id": "H067",
+   "report": "M",
+   "question": "그 전달은?",
+   "previous_question": "3월 매출 알려줘",
+   "expected": [
+    [
+     "M",
+     "2026-02-01",
+     "2026-02-28"
+    ]
+   ],
+   "expected_note": "앞 질문 3월의 앞 달",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H068",
+   "report": "W",
+   "question": "그 전주는?",
+   "previous_question": "지난주 편의점 라면 매출",
+   "expected": [
+    [
+     "W",
+     "2026-09-07",
+     "2026-09-13"
+    ]
+   ],
+   "expected_note": "앞 질문 지난주의 앞 주",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H069",
+   "report": "D",
+   "question": "같은 기간 작년은?",
+   "previous_question": "7월 매출",
+   "expected": [
+    [
+     "M",
+     "2025-07-01",
+     "2025-07-31"
+    ]
+   ],
+   "expected_note": "앞 질문 2026-07의 1년 전",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H070",
+   "report": "W",
+   "question": "그 다음 주는?",
+   "previous_question": "8월 10일 매출",
+   "expected": [
+    [
+     "W",
+     "2026-08-17",
+     "2026-08-23"
+    ]
+   ],
+   "expected_note": "08-10이 든 주(08-10~16)의 다음 주",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H071",
+   "report": "M",
+   "question": "분기로 보면?",
+   "previous_question": "4월, 5월 객수 보여줘",
+   "expected": [
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "4·5월이 든 2026 Q2",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H072",
+   "report": "W",
+   "question": "13주로 늘리면?",
+   "previous_question": "최근 4주 점유율",
+   "expected": [
+    [
+     "W",
+     "2026-06-29",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "최근 13주",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H073",
+   "report": "D",
+   "question": "그럼 이번달은?",
+   "previous_question": "지난달 매출",
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "이번달=2026-08",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H074",
+   "report": "M",
+   "question": "하반기는?",
+   "previous_question": "올해 상반기 실적",
+   "expected": [
+    [
+     "H",
+     "2026-07-01",
+     "2026-12-31"
+    ]
+   ],
+   "expected_note": "앞 질문 올해 → 2026 하반기(범위 일부 밖)",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H075",
+   "report": "W",
+   "question": "작년 같은 분기는?",
+   "previous_question": "1분기 MS",
+   "expected": [
+    [
+     "Q",
+     "2025-01-01",
+     "2025-03-31"
+    ]
+   ],
+   "expected_note": "2026 Q1의 1년 전",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H076",
+   "report": "D",
+   "question": "중순은?",
+   "previous_question": "3월 초 매출",
+   "expected": [
+    [
+     "D",
+     "2026-03-11",
+     "2026-03-20"
+    ]
+   ],
+   "expected_note": "3월 중순=11~20일",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H077",
+   "report": "W",
+   "question": "말은?",
+   "previous_question": "3월 초 매출",
+   "expected": [
+    [
+     "W",
+     "2026-03-16",
+     "2026-04-05"
+    ]
+   ],
+   "expected_note": "3월 말 21~31일이 든 주들",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H078",
+   "report": "M",
+   "question": "올해 1월은?",
+   "previous_question": "작년 12월 매출",
+   "expected": [
+    [
+     "M",
+     "2026-01-01",
+     "2026-01-31"
+    ]
+   ],
+   "expected_note": "명시 2026-01",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H079",
+   "report": "D",
+   "question": "일별로 쪼개줘",
+   "previous_question": "8월 매출 보여줘",
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "집계 단위만 바뀜, 앞 질문 기간 유지가 자연스러움",
+   "kind": "후속질문(애매)"
+  },
+  {
+   "id": "H080",
+   "report": "W",
+   "question": "전년 동주랑 비교하면?",
+   "previous_question": "지난주 대형마트 매출",
+   "expected": [
+    [
+     "W",
+     "2026-09-14",
+     "2026-09-20"
+    ],
+    [
+     "W",
+     "2025-09-15",
+     "2025-09-21"
+    ]
+   ],
+   "expected_note": "앞 질문 지난주와 52주 전 주",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H081",
+   "report": "M",
+   "question": "전월이랑 비교해줘",
+   "previous_question": "5월 매출",
+   "expected": [
+    [
+     "M",
+     "2026-05-01",
+     "2026-05-31"
+    ],
+    [
+     "M",
+     "2026-04-01",
+     "2026-04-30"
+    ]
+   ],
+   "expected_note": "5월과 그 앞 달",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H082",
+   "report": "D",
+   "question": "그 전 7일은?",
+   "previous_question": "최근 7일 매출",
+   "expected": [
+    [
+     "D",
+     "2026-08-18",
+     "2026-08-24"
+    ]
+   ],
+   "expected_note": "최근 7일(08-25~31)의 앞 7일",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H083",
+   "report": "W",
+   "question": "다음 달은?",
+   "previous_question": "26년 2월 매출",
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "2026-02의 다음 달",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H084",
+   "report": "M",
+   "question": "그 전 분기는?",
+   "previous_question": "2분기 실적",
+   "expected": [
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "2026 Q2의 앞 분기",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H085",
+   "report": "D",
+   "question": "작년 같은 기간은?",
+   "previous_question": "올해 매출 누계",
+   "expected": [
+    [
+     "Y",
+     "2025-01-01",
+     "2025-08-31"
+    ]
+   ],
+   "expected_note": "올해 누계(01-01~08-31)의 1년 전",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H086",
+   "report": "W",
+   "question": "그 전 13주는?",
+   "previous_question": "최근 13주 매출",
+   "expected": [
+    [
+     "W",
+     "2026-03-30",
+     "2026-06-28"
+    ]
+   ],
+   "expected_note": "최근 13주의 앞 13주",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H087",
+   "report": "M",
+   "question": "3개월 전이랑 비교",
+   "previous_question": "7월 객단가",
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ],
+    [
+     "M",
+     "2026-04-01",
+     "2026-04-30"
+    ]
+   ],
+   "expected_note": "7월과 3개월 전 4월",
+   "kind": "후속질문"
+  },
+  {
+   "id": "H088",
+   "report": "W",
+   "question": "7일장 행사 상품 매출 보여줘",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "7일장=행사명, 기간 아님",
+   "kind": "함정"
+  },
+  {
+   "id": "H089",
+   "report": "D",
+   "question": "3분 카레 판매 추이",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "3분=상품명",
+   "kind": "함정"
+  },
+  {
+   "id": "H090",
+   "report": "W",
+   "question": "1등 브랜드 점유율",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "1등=순위",
+   "kind": "함정"
+  },
+  {
+   "id": "H091",
+   "report": "D",
+   "question": "24시 매장 매출 비중",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "24시=매장 유형",
+   "kind": "함정"
+  },
+  {
+   "id": "H092",
+   "report": "W",
+   "question": "2+1 행사 상품 지난주 실적",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-14",
+     "2026-09-20"
+    ]
+   ],
+   "expected_note": "2+1은 행사, 기간은 지난주",
+   "kind": "함정"
+  },
+  {
+   "id": "H093",
+   "report": "M",
+   "question": "5월 출시 신제품 성과",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "5월은 출시 시점, 분석 기간 미지정(출시 후와 같음)",
+   "kind": "함정(애매)"
+  },
+  {
+   "id": "H094",
+   "report": "W",
+   "question": "12개입 라면 매출",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "12개입=규격",
+   "kind": "함정"
+  },
+  {
+   "id": "H095",
+   "report": "D",
+   "question": "4캔 만원 맥주 행사 매출",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "4캔=행사 조건",
+   "kind": "함정"
+  },
+  {
+   "id": "H096",
+   "report": "M",
+   "question": "6개월 숙성 김치 판매",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "6개월=숙성 기간(상품 속성)",
+   "kind": "함정"
+  },
+  {
+   "id": "H097",
+   "report": "W",
+   "question": "3월 매출 상위 10개 브랜드",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "10개는 개수, 기간은 3월",
+   "kind": "함정"
+  },
+  {
+   "id": "H098",
+   "report": "D",
+   "question": "1+1 행사 기간 매출",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "행사 기간=날짜 모르는 사건",
+   "kind": "함정"
+  },
+  {
+   "id": "H099",
+   "report": "W",
+   "question": "추석 전후 2주 매출",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "추석=날짜 모르는 사건",
+   "kind": "함정"
+  },
+  {
+   "id": "H100",
+   "report": "M",
+   "question": "12월 출시 신상 3개월 성과",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "'12월 출시'는 출시 시점 — 기간 없음(11차 M5 — 한우현 '권장 안'). '출시 후 3개월'로 읽는 해석도 있어 애매로 따로 셈",
+   "kind": "함정(애매)"
+  },
+  {
+   "id": "H101",
+   "report": "W",
+   "question": "100주년 기념 패키지 매출",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "100주년=상품명",
+   "kind": "함정"
+  },
+  {
+   "id": "H102",
+   "report": "D",
+   "question": "365일 저가 상품 매출",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "365일=행사명",
+   "kind": "함정"
+  },
+  {
+   "id": "H103",
+   "report": "M",
+   "question": "월별 매출 추이",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "집계 단위만",
+   "kind": "함정"
+  },
+  {
+   "id": "H104",
+   "report": "W",
+   "question": "주별 판매 추이 보여줘",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "집계 단위만",
+   "kind": "함정"
+  },
+  {
+   "id": "H105",
+   "report": "D",
+   "question": "여름 시즌 아이스크림 매출",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "여름=날짜 모르는 사건",
+   "kind": "함정"
+  },
+  {
+   "id": "H106",
+   "report": "W",
+   "question": "하루견과 지난달 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "하루견과=상품명, 기간은 지난달(W 2026-08)",
+   "kind": "함정"
+  },
+  {
+   "id": "H107",
+   "report": "M",
+   "question": "리뉴얼 직전 3개월 매출",
+   "previous_question": null,
+   "expected": [],
+   "expected_note": "리뉴얼 시점 모름",
+   "kind": "함정"
+  },
+  {
+   "id": "H108",
+   "report": "W",
+   "question": "5월 출시 신제품의 5월 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-05-01",
+     "2026-05-31"
+    ]
+   ],
+   "expected_note": "뒤의 5월이 분석 기간",
+   "kind": "함정"
+  },
+  {
+   "id": "H109",
+   "report": "W",
+   "question": "편의점 채널에서 농심 신라면의 경쟁사 대비 점유율이 최근 3개월 동안 어떻게 변했는지 브랜드별로 분석해줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-06-29",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "W 최근 3개월=13주",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H110",
+   "report": "M",
+   "question": "엘포인트 회원 중 30대 여성 고객의 라면 구매 객단가가 올해 상반기에 어땠는지 연령대별로 비교해서 시사점까지 정리해줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2026-01-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "올해 상반기",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H111",
+   "report": "D",
+   "question": "지난달 행사 기간 말고 전체 기준으로 우유 카테고리 객수와 구매빈도를 점포별로 뽑아서 상위 점포 특징 알려줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ],
+   "expected_note": "지난달=2026-07, 행사 기간은 제외 언급",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H112",
+   "report": "W",
+   "question": "대형마트 스낵 카테고리에서 신제품 비중이 높은 제조사가 어디인지 2026년 2분기 기준으로 보고 싶은데 MS 순위도 같이 보여줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "2026 Q2",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H113",
+   "report": "M",
+   "question": "작년 10월부터 올해 3월까지 겨울 시즌 동안 호빵 구매 고객의 재구매율이 얼마나 되는지 궁금해",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2025-10-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "명시 범위, 겨울 시즌은 설명",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H114",
+   "report": "D",
+   "question": "8월 3일부터 8월 16일까지 진행한 할인 행사 효과를 보려고 하는데 그 기간 일별 매출을 정리해줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-03",
+     "2026-08-16"
+    ]
+   ],
+   "expected_note": "명시 날짜 범위",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H115",
+   "report": "W",
+   "question": "최근 4주 동안 편의점에서 컵라면 가격대별 판매량 비중이 바뀌었는지 보고 가격 인상 영향이 있었는지 판단해줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-08-31",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "최근 4주",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H116",
+   "report": "M",
+   "question": "롯데마트 라면 MD 보고용으로 지난달 신규 고객 유입이 많았던 브랜드와 이탈이 많았던 브랜드를 같이 정리해줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ],
+   "expected_note": "지난달",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H117",
+   "report": "D",
+   "question": "고객 세그먼트별로 올해 1월부터 지금까지 생수 구매 금액이 어떻게 달라졌는지 월별 추이로 보여주고 특이점 있으면 설명해줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "Y",
+     "2026-01-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "올해 1월~데이터 끝, 월별은 단위",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H118",
+   "report": "W",
+   "question": "닐슨 기준으로 3월 15일이 포함된 주의 대형마트 라면 매출을 제조사별로 쪼개서 보여줄래",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-09",
+     "2026-03-15"
+    ]
+   ],
+   "expected_note": "3/15(일)이 든 주",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H119",
+   "report": "M",
+   "question": "엘포인트 데이터로 1분기 대비 2분기 즉석밥 구매 고객 수 변화를 보고, 늘어난 고객층이 어디인지 알려줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ],
+    [
+     "Q",
+     "2026-04-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "2026 Q1, Q2",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H120",
+   "report": "W",
+   "question": "다음 주 회의 자료로 쓸 건데, 지난주 편의점 음료 카테고리 상위 20개 상품 매출이랑 전주 대비 증감 좀 뽑아줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-09-14",
+     "2026-09-20"
+    ],
+    [
+     "W",
+     "2026-09-07",
+     "2026-09-13"
+    ]
+   ],
+   "expected_note": "지난주와 그 전주, 다음 주 회의는 기간 아님",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H121",
+   "report": "D",
+   "question": "작년 추석 행사 때처럼 효과가 있었는지 보려는 건데, 일단 올해 7월 20일부터 7월 26일까지 매출을 보여줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-07-20",
+     "2026-07-26"
+    ]
+   ],
+   "expected_note": "명시 날짜 범위, 작년 추석은 참고 언급",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H122",
+   "report": "M",
+   "question": "카테고리 매니저 입장에서 최근 6개월 동안 우리 브랜드를 떠난 고객이 어느 경쟁 브랜드로 옮겨갔는지 흐름을 정리해 줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "최근 6개월",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H123",
+   "report": "W",
+   "question": "올해 들어 편의점 채널 내 PB 상품 비중이 꾸준히 늘었다는데 정말인지 확인해 주고 주요 카테고리별로 보여줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "Y",
+     "2026-01-01",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "올해",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H124",
+   "report": "D",
+   "question": "지난주 금요일 하루 동안 우유 매출이 유독 높았던 점포들을 찾아서 이유를 추정해 줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-28",
+     "2026-08-28"
+    ]
+   ],
+   "expected_note": "지난주(08-24~30)의 금요일",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H125",
+   "report": "M",
+   "question": "2026년 5월에 진행한 가정의 달 프로모션 성과를 회원 등급별로 비교하고 다음 해 기획에 반영할 포인트 알려줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-05-01",
+     "2026-05-31"
+    ]
+   ],
+   "expected_note": "2026-05, 다음 해는 기간 아님",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H126",
+   "report": "W",
+   "question": "전년 대비 매출 성장률이 높은 제조사 상위 5개를 뽑고, 각 제조사가 어떤 카테고리에서 성장했는지 설명해줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2025-09-29",
+     "2026-09-27"
+    ],
+    [
+     "W",
+     "2024-09-30",
+     "2025-09-28"
+    ]
+   ],
+   "expected_note": "다른 기간 없는 전년 대비=전체와 52주 전",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H127",
+   "report": "D",
+   "question": "3월 중순에 경쟁사 가격 인하가 있었다고 하던데, 그 시점 전후로 우리 상품 객수 변화가 있었는지 확인해줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-11",
+     "2026-03-20"
+    ]
+   ],
+   "expected_note": "3월 중순=11~20일, 전후 폭은 불명이라 중순만",
+   "kind": "긴문장(애매)"
+  },
+  {
+   "id": "H128",
+   "report": "M",
+   "question": "작년 4분기에 이탈했던 고객이 올해 1분기에 다시 돌아왔는지 복귀율을 계산해 주고 연령대별로도 나눠줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2025-10-01",
+     "2025-12-31"
+    ],
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "2025 Q4, 2026 Q1",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H129",
+   "report": "W",
+   "question": "최근 52주 기준으로 대형마트와 편의점의 라면 MS 격차가 어떻게 바뀌었는지 분기별로 정리하고 원인도 같이 추정해줘",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2025-09-29",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "최근 52주, 분기별은 단위",
+   "kind": "긴문장"
+  },
+  {
+   "id": "H130",
+   "report": "M",
+   "question": "2026.3 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "2026년 3월",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H131",
+   "report": "D",
+   "question": "26년 3월 객수",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-03-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "2026년 3월",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H132",
+   "report": "W",
+   "question": "3/15~3/21 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-09",
+     "2026-03-22"
+    ]
+   ],
+   "expected_note": "3/15(일)이 든 주~3/21(토)이 든 주",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H133",
+   "report": "D",
+   "question": "3/15~3/21 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-03-15",
+     "2026-03-21"
+    ]
+   ],
+   "expected_note": "일 단위 범위",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H134",
+   "report": "W",
+   "question": "WK12 실적",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-03-16",
+     "2026-03-22"
+    ]
+   ],
+   "expected_note": "ISO 2026년 12주차(주차 체계 확인 필요)",
+   "kind": "영문·숫자(애매)"
+  },
+  {
+   "id": "H135",
+   "report": "W",
+   "question": "last 4 weeks sales",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-08-31",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "최근 4주",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H136",
+   "report": "M",
+   "question": "MoM 증감",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ],
+   "expected_note": "당월 대비 전월",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H137",
+   "report": "D",
+   "question": "YoY 성장률",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2025-09-01",
+     "2026-08-31"
+    ],
+    [
+     "D",
+     "2024-09-01",
+     "2025-08-31"
+    ]
+   ],
+   "expected_note": "전체와 1년 전",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H138",
+   "report": "W",
+   "question": "Q1'26 MS",
+   "previous_question": null,
+   "expected": [
+    [
+     "Q",
+     "2026-01-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "2026 Q1",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H139",
+   "report": "M",
+   "question": "1H26 실적",
+   "previous_question": null,
+   "expected": [
+    [
+     "H",
+     "2026-01-01",
+     "2026-06-30"
+    ]
+   ],
+   "expected_note": "2026 상반기",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H140",
+   "report": "D",
+   "question": "2026-07-15 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-07-15",
+     "2026-07-15"
+    ]
+   ],
+   "expected_note": "하루",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H141",
+   "report": "W",
+   "question": "2026-07-15 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-07-13",
+     "2026-07-19"
+    ]
+   ],
+   "expected_note": "07-15(수)가 든 주",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H142",
+   "report": "M",
+   "question": "Jan~Mar 객단가",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-01-01",
+     "2026-03-31"
+    ]
+   ],
+   "expected_note": "가장 최근 1~3월",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H143",
+   "report": "W",
+   "question": "L4W vs P4W",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-08-31",
+     "2026-09-27"
+    ],
+    [
+     "W",
+     "2026-08-03",
+     "2026-08-30"
+    ]
+   ],
+   "expected_note": "최근 4주와 그 앞 4주",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H144",
+   "report": "D",
+   "question": "8/1~8/15 일매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-01",
+     "2026-08-15"
+    ]
+   ],
+   "expected_note": "일 단위 범위",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H145",
+   "report": "M",
+   "question": "FY25 매출",
+   "previous_question": null,
+   "expected": [
+    [
+     "Y",
+     "2025-01-01",
+     "2025-12-31"
+    ]
+   ],
+   "expected_note": "회계연도=역년 가정, 2025",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H146",
+   "report": "W",
+   "question": "YTD vs LY YTD",
+   "previous_question": null,
+   "expected": [
+    [
+     "Y",
+     "2026-01-01",
+     "2026-09-27"
+    ],
+    [
+     "Y",
+     "2025-01-01",
+     "2025-09-27"
+    ]
+   ],
+   "expected_note": "올해 누계와 작년 같은 날짜 구간",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H147",
+   "report": "D",
+   "question": "last 30 days",
+   "previous_question": null,
+   "expected": [
+    [
+     "D",
+     "2026-08-02",
+     "2026-08-31"
+    ]
+   ],
+   "expected_note": "데이터 끝 포함 30일",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H148",
+   "report": "M",
+   "question": "26/02 실적",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-02-01",
+     "2026-02-28"
+    ]
+   ],
+   "expected_note": "2026년 2월",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H149",
+   "report": "W",
+   "question": "L13W 점유율",
+   "previous_question": null,
+   "expected": [
+    [
+     "W",
+     "2026-06-29",
+     "2026-09-27"
+    ]
+   ],
+   "expected_note": "최근 13주",
+   "kind": "영문·숫자"
+  },
+  {
+   "id": "H150",
+   "report": "D",
+   "question": "Aug'26 vs Jul'26",
+   "previous_question": null,
+   "expected": [
+    [
+     "M",
+     "2026-08-01",
+     "2026-08-31"
+    ],
+    [
+     "M",
+     "2026-07-01",
+     "2026-07-31"
+    ]
+   ],
+   "expected_note": "두 달",
+   "kind": "영문·숫자"
+  }
+ ]
+}
