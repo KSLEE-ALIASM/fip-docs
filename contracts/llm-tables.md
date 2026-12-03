@@ -223,3 +223,13 @@ fip-llm `report/members/cdh.py`가 `dm_cdh_01.chart_data`(Plotly JSON)와 `dm_cd
 - `require_param="property_segment"`, `require_param_property_list`(`[{value, label}]`), 응답 문장 `상품 속성은 {value}{으로|로} 한다.`, 닐슨 속성 별칭(PACKTYPE·SEGMENT·SUBTYPEA·SUBTYPEB) — fip-llm-qa(생성·해석)와 webserver(`llm_analysis.php` 선택 UI, `ali.js` 전송)가 의존. `value`는 기존 한글 속성 이름과 같아야 하며(설정·빌더가 사용), 목록 구조나 문장 형식을 바꾸면 두 곳 모두 수정.
 - 대화 `report_setting`의 `region_split`, `region_auto` 키와 닐슨 속성 규칙(세그멘테이션 이름만 관심그룹, 선택한 상품의 모든 값, 값 지정·속성 필터 미사용) — fip-llm-qa 내부(생성·복원)에서 쓰며, 키 이름을 바꾸면 `ReportSetting` 직렬화와 지연 등록(`deferred_nielsen`) 복원을 함께 수정.
 - 두 `fip_mysql_manager.py`(fip-llm, fip-llm-qa)는 별도 복사본이다. 같은 쿼리를 바꿀 때 양쪽 확인.
+
+## 원본 조회 도구 저장 표 (`vector_raw_lookup` · `vector_raw_head` · `vector_raw_row`)
+
+- 정의: `fip-llm/sql/vector_raw_lookup.sql`. 농심(`nongshim`) · LPOINT(`lpoint`) DB 에 사람이 만든다(엔진 · 웹은 표를 만들지 않음).
+- 키: `report_id`(= `report.seq`). `wake_seq` = `llm_schedule.seq`.
+- 쓰는 쪽: fip-llm(`include/raw_lookup_store.py`, 스위치 `RAW_LOOKUP_STORE`, 기본 꺼짐). 깨우기마다 그 리포트의 머리 · 행을 지우고 다시 넣는다.
+- 지우는 쪽: webserver `delete_vector_raw_store()`(`lib/base.php`) — 깨우기 삭제 · 취소, 마이페이지 리포트 · 폴더 삭제, 리포트 삭제. 표가 없으면 건너뛴다.
+- 읽는 쪽: fip-llm-qa(미구현). 판정은 `llm_schedule.status = 2 AND ready_for_qa = 1 AND seq = wake_seq`.
+- `reason`: `in_progress` · `ok` · `store_failed` · `stale_rerun` · `no_raw`.
+- 1년 보존 정리: 저장소 4개에서 해당 코드를 찾지 못함(확인 필요). 있으면 이 3개 표도 `report_id` 로 지워야 한다.
