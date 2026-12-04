@@ -232,3 +232,4 @@ fip-llm `report/members/cdh.py`가 `dm_cdh_01.chart_data`(Plotly JSON)와 `dm_cd
 - 지우는 쪽: webserver `delete_vector_raw_store()`(`lib/base.php`) — 깨우기 삭제 · 취소, 마이페이지 리포트 · 폴더 삭제, 리포트 삭제, 1년 보존 정리(`cron/delete_old_dm_data.php`). 표가 없으면 건너뛴다.
 - 읽는 쪽: fip-llm-qa `raw_lookup.py`(`lookupReport`, 구현 · 상의하기 흐름 미연결). 판정은 `llm_schedule.status = 2 AND ready_for_qa = 1 AND seq = wake_seq`.
 - `reason`: `in_progress` · `ok` · `store_failed` · `stale_rerun` · `no_raw`.
+- `vector_raw_head.column_notes`: `{row_json 키(DB 칸 이름): 화면 이름}`. 쓰는 쪽 fip-llm, 읽는 쪽 `raw_lookup.py`(합계 행 · 안내 문구의 지표 이름). 없거나 NULL 이면 판매액 · 판매량만 이름을 안다.
