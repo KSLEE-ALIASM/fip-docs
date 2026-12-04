@@ -229,7 +229,6 @@ fip-llm `report/members/cdh.py`가 `dm_cdh_01.chart_data`(Plotly JSON)와 `dm_cd
 - 정의: `fip-llm/sql/vector_raw_lookup.sql`. 농심(`nongshim`) · LPOINT(`lpoint`) DB 에 사람이 만든다(엔진 · 웹은 표를 만들지 않음).
 - 키: `report_id`(= `report.seq`). `wake_seq` = `llm_schedule.seq`.
 - 쓰는 쪽: fip-llm(`include/raw_lookup_store.py`, 스위치 `RAW_LOOKUP_STORE`, 기본 꺼짐). 깨우기마다 그 리포트의 머리 · 행을 지우고 다시 넣는다.
-- 지우는 쪽: webserver `delete_vector_raw_store()`(`lib/base.php`) — 깨우기 삭제 · 취소, 마이페이지 리포트 · 폴더 삭제, 리포트 삭제. 표가 없으면 건너뛴다.
-- 읽는 쪽: fip-llm-qa(미구현). 판정은 `llm_schedule.status = 2 AND ready_for_qa = 1 AND seq = wake_seq`.
+- 지우는 쪽: webserver `delete_vector_raw_store()`(`lib/base.php`) — 깨우기 삭제 · 취소, 마이페이지 리포트 · 폴더 삭제, 리포트 삭제, 1년 보존 정리(`cron/delete_old_dm_data.php`). 표가 없으면 건너뛴다.
+- 읽는 쪽: fip-llm-qa `raw_lookup.py`(`lookupReport`, 구현 · 상의하기 흐름 미연결). 판정은 `llm_schedule.status = 2 AND ready_for_qa = 1 AND seq = wake_seq`.
 - `reason`: `in_progress` · `ok` · `store_failed` · `stale_rerun` · `no_raw`.
-- 1년 보존 정리: 저장소 4개에서 해당 코드를 찾지 못함(확인 필요). 있으면 이 3개 표도 `report_id` 로 지워야 한다.
