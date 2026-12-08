@@ -31,7 +31,7 @@
 | new_item_type | ● | – | – | ● | – | queue-daemon 스크립트는 더미 수준: `LPOINT.report`를 하드코딩해 직접 UPDATE |
 | pareto | ● | ● | 질문 있음 | ● | ● | |
 | price_trend | ● | ● | 질문 있음 | ● | ● | period 설정 대상 |
-| product_association | ● | ● | 건너뜀 | ● | ● | Ali 깨우기 대기 제외 목록 |
+| product_association | ● | ● | 질문 있음 | ● | ● | 2026-12-08 제외 목록에서 뺌(개발, 배포 전). 대화 생성은 상품 관심그룹 1개(분류 이름만), 상위그룹 선택. 컬럼 계약 `dm-product-association.md` |
 | profile | ● | ● | 질문 있음 | ● | ● | |
 | psm | ● | ● | 질문 있음 | ● | ● | |
 | pvc | ● | ● | 질문 있음 | ● | ● | |
@@ -92,7 +92,7 @@
 - `include/utils.py` 668~705행: fip-llm의 `full_name`과 같은 성격의 딕셔너리.
 - `ali_prompt_manager.py` 612, 861, 1005, 1012행: 유형별 프롬프트.
 - `ali_report_builder_prompt_manager.py`, `report_setting*.py`, 닐슨이면 `nielsen_*`.
-- **Ali 깨우기를 기다리지 않는 유형**이면 아래 목록(현재 `volume_portfolio, time, product_association, basket`, 줄 번호는 10-29 기준이며 11-10 이후 `fip_mysql_manager.py`는 상수 `NO_ALI_WAKEUP_REPORT_TYPES`로 통합)을 모두 갱신한다.
+- **Ali 깨우기를 기다리지 않는 유형**이면 아래 목록(현재 `time, basket`, 줄 번호는 10-29 기준이며 11-10 이후 `fip_mysql_manager.py`는 상수 `NO_ALI_WAKEUP_REPORT_TYPES`로 통합)을 모두 갱신한다.
   1. `channel/mysql/fip_mysql_manager.py` ~289행 (`getCompleteReportByAliQa`)
   2. `channel/mysql/fip_mysql_manager.py` ~391행 (`getCompleteAliWakeupByAliQa`)
   3. `ali_report_builder_daemon.py` 130행 (`hasAliWakeupScript`)

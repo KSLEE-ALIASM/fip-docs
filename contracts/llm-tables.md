@@ -41,12 +41,12 @@ DB가 둘이다: `lpoint`(데이터마트, report 등)와 `lpoint_llm`(분석/QA
 1. 빌더가 `report`에 `by_ali_qa=1`, `llm_conversation_seq`, `build_report_chat_id`를 채워 INSERT → queue-daemon이 처리.
 2. `status=2`가 되면 `getReportForReadyAliWakeupByAliQa`로 감지 → `insertLlmSchedule` → fip-llm이 Ali 깨우기.
 3. 모든 리포트의 `llm_schedule.ready_for_qa`가 되면 최초 질문을 `llm_qa_schedule`에 등록.
-4. **Ali 깨우기를 기다리지 않는 report_type**: `volume_portfolio, time, product_association, basket`. 이 목록은 **4곳**에 있다(2026-11-10 `fip_mysql_manager.py`가 상수로 통합돼 5곳에서 줄었다. 2026-11-12 `calendar`를 목록에서 뺐다. 아래 줄 번호는 11-10 시점 기준).
+4. **Ali 깨우기를 기다리지 않는 report_type**: `time, basket` (2026-12-08 `product_association` 을 뺌 — fip-llm 깨우기 배포가 선행. 위치에는 `llm_qa_worker.py` 두 곳도 있음). 이 목록은 **4곳**에 있다(2026-11-10 `fip_mysql_manager.py`가 상수로 통합돼 5곳에서 줄었다. 2026-11-12 `calendar`를 목록에서 뺐다. 아래 줄 번호는 11-10 시점 기준).
    - `fip_mysql_manager.py` 16행 상수 `NO_ALI_WAKEUP_REPORT_TYPES` (`getCompleteReportByAliQa`, `getCompleteAliWakeupByAliQa`, `getFailedAliWakeupByAliQa`가 함께 사용)
    - `ali_report_builder_daemon.py` 133행 (`hasAliWakeupScript`), 232행 (`getReusedReportsForMakeAnswer`)
    - `report_setting_builder.py` 1548행 (`insertScheduleInfo`, 이 유형은 리포트를 아예 만들지 않음)
 
-   fip-llm에서 이 중 `basket, product_association, time, volume_portfolio`는 플러그인 `getSkipAnalysisReport()`가 True이다(`calendar`는 fip-llm 커밋 `c13c108`(11-09)에서 멤버스·닐슨 플러그인에 Ali 깨우기를 추가해 분석을 수행하며, 리포트 빌더/Ali 깨우기 대상에 **포함**된다. `cdh`도 분석을 수행하며, 덴드로그램 이미지를 fip-llm이 직접 생성하므로 리포트 빌더/Ali 깨우기 대상에 **포함**된다. 과거에는 웹 화면 캡처에 의존해 제외 목록에 있었다). 구 `prompt_manager.py`(삭제됨)는 이 판단과 무관하다.
+   fip-llm에서 이 중 `basket, time`은 플러그인 `getSkipAnalysisReport()`가 True이다(`calendar`는 fip-llm 커밋 `c13c108`(11-09)에서 멤버스·닐슨 플러그인에 Ali 깨우기를 추가해 분석을 수행하며, 리포트 빌더/Ali 깨우기 대상에 **포함**된다. `cdh`도 분석을 수행하며, 덴드로그램 이미지를 fip-llm이 직접 생성하므로 리포트 빌더/Ali 깨우기 대상에 **포함**된다. 과거에는 웹 화면 캡처에 의존해 제외 목록에 있었다). 구 `prompt_manager.py`(삭제됨)는 이 판단과 무관하다.
    - **리포트 빌더 생성 제외 유형(Ali 깨우기 대기 목록과 별개)**: `sales_comparison`(신상품 성과 비교)은 2026-11-12부터 fip-llm-qa 대화 빌더가 만들지 않는다(웹 화면 직접 생성만). 멤버스는 유형 판정 직후 걸러 안내하고(`MEMBERS_NO_BUILD_REPORT_NAMES`), 닐슨은 `NIELSEN_REPORT_RULES`에서 삭제했으며 `insertScheduleInfo`가 최종 방어선이다. 이미 만들어진 `sales_comparison` 리포트의 완료 판정·깨우기 경로는 변경 없다.
 
 ## 다중 Dimension 분할 (한 질문 → report 여러 행)
