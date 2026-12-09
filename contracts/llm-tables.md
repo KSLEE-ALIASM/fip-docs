@@ -234,3 +234,23 @@ fip-llm `report/members/cdh.py`가 `dm_cdh_01.chart_data`(Plotly JSON)와 `dm_cd
 - `reason`: `in_progress` · `ok` · `store_failed` · `stale_rerun` · `no_raw`.
 - `vector_raw_head.column_notes`: `{row_json 키(DB 칸 이름): 화면 이름}`. 쓰는 쪽 fip-llm, 읽는 쪽 `raw_lookup.py`(합계 행 · 안내 문구의 지표 이름). 없거나 NULL 이면 판매액 · 판매량만 이름을 안다.
 - `vector_raw_row.group_code` · `pair_code`(2026-12-04): 상품 코드(`dm_*.target_display_c` · `comp_display_c`). `group_key`(= `target_group`, 내부 키)와 다를 수 있다. 닐슨 주요 지표는 `target_display_c` 가 비어 NULL 이고 `group_key` 가 13자리 코드다. 기존 표는 `fip-llm/sql/vector_raw_lookup_alter_261204.sql` 로 추가(농심 · LPOINT 적용함).
+
+## 근거 고르기용 관심그룹 이름 목록 `vector_focus_group` (2026-12-09 · vol02.2 · 설계 초안, DB 미적용)
+
+- 목적: 상의하기 근거 고르기(vol02.2 설계안 3장 ①)가 질문 속 상품 이름을 그 리포트의 관심그룹 이름과 맞춰 보려면 리포트별 (번호, 이름) 목록이 필요하다. 리포트 설정(`report.settings`)의 `target`에는 속성 · SKU 목록 리포트의 이름이 없다(ETL이 결과 컬럼으로 만듦). 그래서 깨우기 엔진이 가공 청크를 만들 때 쓴 값을 그대로 저장한다.
+- 정의: `fip-llm/sql/vector_focus_group.sql`(구현 때 작성). 농심(`nongshim`) · LPOINT(`lpoint`) DB 에 사람이 만든다(엔진 · 웹은 표를 만들지 않음). 공유 DB 적용은 사용자 승인 뒤 수동.
+
+| 컬럼 | 타입 | 설명 |
+|---|---|---|
+| `report_id` | BIGINT NOT NULL | `report.seq` |
+| `wake_seq` | BIGINT NOT NULL | 이 행을 쓴 깨우기의 `llm_schedule.seq` |
+| `group_no` | INT NOT NULL | 청크 머리의 `관심그룹_번호`(0 = 상위그룹 기준 행) |
+| `group_name` | VARCHAR(512) NOT NULL | 청크 머리 `- 관심그룹 :` 값과 같은 글자 |
+| `group_code` | VARCHAR(64) NULL | 가공 행의 코드 칸(`코드`). 없으면 NULL |
+
+- PK `(report_id, wake_seq, group_no)`, 인덱스 `(report_id)`.
+- 쓰는 쪽: fip-llm. 원본 행 저장(`raw_lookup_store`)과 같은 자리(ES 적재 뒤 · 완료 표시 전)에서 가공 청크를 만들 때 모은 (번호, 이름, 코드)를 저장. 스위치 `FOCUS_GROUP_STORE`(기본 꺼짐, 꺼짐이면 쿼리 없음). 다시 깨우면 그 리포트의 옛 행을 지우고 새로 넣는다. 저장 실패 · 표 없음은 깨우기 실패가 아니다(예외를 밖으로 올리지 않음).
+- 읽는 쪽: fip-llm-qa 근거 고르기(`focus_target.py`, 스위치 `FOCUS_CONTEXT_ENABLED`). 판정은 `llm_schedule.status = 2 AND ready_for_qa = 1 AND seq = wake_seq`일 때만 쓴다. 목록이 없거나 어긋나면 지금 동작으로 간다(로그 `fallback=no_groups`).
+- 머리 줄이 없는 유형(신상품 캘린더 · 신상품 성과 비교 · 중복 구매 · 재구매 · Loyalty · Loyalty 고객 유형 · 신상품 성과 분해 · CDH)은 번호 · 이름을 모을 수 없어 이 표에 넣지 않는다(설계안 2-2의 표 행 경로).
+- 지우는 쪽(제안, webserver — 이 작업 범위 밖): `delete_vector_raw_store()`와 같은 경로(깨우기 삭제 · 취소, 마이페이지 리포트 · 폴더 삭제, 리포트 삭제, 1년 보존 정리)에서 이 표도 지워야 한다. 표가 없으면 건너뛴다. webserver 반영 전에는 행이 남지만 `wake_seq` 판정으로 읽히지 않는다.
+- `관심그룹_번호` 기준은 유형마다 다르다(대부분 판매액 큰 순, 일부는 고객 수 큰 순). 이 표는 번호를 그대로 저장할 뿐 기준을 정하지 않는다.
