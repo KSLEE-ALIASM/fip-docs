@@ -20,7 +20,7 @@ DB가 둘이다: `lpoint`(데이터마트, report 등)와 `lpoint_llm`(분석/QA
 
 ## llm_analysis / llm_analysis_process / llm_conversation
 
-- `llm_analysis(report_id, schedule_id, name, conversation, rtime)` — fip-llm가 `ON DUPLICATE KEY UPDATE conversation`으로 기록, webserver가 `conversation`을 수정(`UPDATE llm_analysis SET conversation=?`)하기도 한다. 진행률은 `updateLLMAnalysis(analysis_id, progress_percent, ...)`.
+- `llm_analysis(report_id, schedule_id, name, conversation, rtime)` — fip-llm가 `insertLLMAnalysis`로 기록(같은 리포트를 다시 깨우면 `ON DUPLICATE KEY UPDATE`로 `conversation`, `progress`(시작 값 99), `rtime=NOW()`, `schedule_id`를 새 값으로 갱신 — 2026-12-09, 한우현 요청: `rtime`은 마지막으로 깨운 시각), webserver가 `conversation`을 수정(`UPDATE llm_analysis SET conversation=?`)하기도 한다. 진행률은 `updateLLMAnalysis(analysis_id, progress_percent, ...)`.
 - `llm_analysis_process(report_id, question_index, ...)` — 단계별 진행 기록. 분석 결과가 `llm_analysis`에 없으면 webserver가 이 테이블을 대신 읽는다 (`llm_analysis.php` 1527행).
 - `llm_conversation(seq, user_id, name, conversation, conversation_type, rtime, utime)` — Ali QA 대화. webserver와 fip-llm-qa가 모두 쓴다.
 - webserver는 `llm_status`, `llm_shared_item`, `llm_tokens`, `ali_*`(feedback, tooltip, action_button, total_summary 등) 테이블도 사용한다 (스키마는 코드에서 확인 필요).
@@ -163,6 +163,18 @@ fip-llm `report/members/cdh.py`가 `dm_cdh_01.chart_data`(Plotly JSON)와 `dm_cd
 - `queue-daemon/analysis/members/asm_cdh.py`가 위 구조(`ff.create_dendrogram`의 출력, label_index 순서)를 바꾸면 fip-llm 이미지 생성이 깨진다.
 - fip-llm 실행 환경에 `matplotlib`과 한글 폰트(NanumGothic 등)가 필요하다. 이미지를 만들지 못하면 텍스트(RAW DATA)만으로 분석을 진행한다.
 
+## cdh 집계 표 `dm_cdh_03~06`과 엑셀 내려받기 (2026-12-02, vol06 3차)
+
+`queue-daemon/analysis/members/asm_cdh.py`가 `dm_cdh_01·02` 외에 `report_id`별로 아래 표를 만든다(DDL: `include/migration.py`). 입력 순서는 04 → 05 → 06 → 03이고 5,000행씩 나눠 넣는다. 한 표가 실패하면 그 표의 그 리포트 행을 `DELETE`하고 뒤 표는 넣지 않지만 리포트는 완료(status 2)된다. `dm_cdh_01·02` 입력 실패는 오류 종료(99)다.
+
+- `dm_cdh_03` SKU 짝 대체 점수(행 수 = n(n−1)/2), `dm_cdh_04` 나무·가지 번호(2n−1행), `dm_cdh_05` 판매 매장 한정 판정, `dm_cdh_06` 나무에서 빠진 SKU.
+- 읽는 쪽: webserver `src/report_xlsx__cdh.php`(시트 2~5가 03~06을 읽고, 시트 6~12는 `webserver/sql/CDH_가공데이터_vol02_261129.sql`을 요청 시점에 실행해 `dm_cdh_02·04·05·06`과 `mnft_alias`를 읽는다). 컬럼 이름·타입을 바꾸면 webserver가 바뀌어야 한다.
+  - 03: `target_group1·2`, `rct_both·1·2·total`, `score`, `distance` / 04: `node_id`, `node_type`, `target_group`, `left_id`, `right_id`, `height`, `sku_cnt`, `merge_order`, `label_index`, `limited`, `attach_to`, `attach_rule`, `branch_code`, `scls_nm`
+  - 05: `grp_level`, `group_nm`, `group_key`, `store_cnt`, `upper_store_cnt`, `coverage`, `base_store_cnt`, `top_store_cnt`, `conc`, `upper_conc`, `limited`, `judge_sentence`, `amt` / 06: `target_group`, `target_display_nm`, `target_display_c`, `reason`, `amt`, `sales_span_days`
+- 시트 2는 03 행 수가 n(n−1)/2(n = 04의 SKU 행 수)와 다르면 '일부만 저장' 안내 한 줄을 낸다. 표가 없는 리포트(옛 리포트)는 시트마다 '집계 표가 없음' 줄을 낸다.
+- **`mnft_alias`**(제조사 별칭 사전, DDL `CDH_가공데이터_vol02_261129_별칭사전DDL.sql`)가 두 서버(농심 · LPOINT)에 있어야 시트 6~12가 만들어진다(없으면 시트마다 '만들지 못했습니다' 줄). nongshim DB에는 2026-12-02에 만들었고 LPOINT는 확인 필요.
+- 기존 '상품 파라미터 저장' 버튼(`report_view__cdh.php` `buildParamGroups`)은 `user_input1~depth` 중 '판매 매장 한정'으로 시작하는 값, '미분류', '미분류(하위)'가 있는 행을 묶음에서 뺀다(vol06 전처리가 이 글자를 저장하기 때문).
+
 ## LLM 사용량(`token_usage`)과 요금 계산 (2026-11-12)
 
 요금은 **webserver가 호출 1건 단위로 계산**한다. 단가표는 `webserver/config/llm_pricing.php` 한 곳이 소유하고, fip-llm·fip-llm-qa는 단가를 알 필요 없이 **정확한 사용량과 모델명만** 기록한다.
@@ -213,6 +225,59 @@ fip-llm `report/members/cdh.py`가 `dm_cdh_01.chart_data`(Plotly JSON)와 `dm_cd
 
 - `gemini-3-pro-preview` → `gemini-3.1-pro-preview` (fip-llm·fip-llm-qa의 모델 분기, 설정, 주석; webserver 단가표는 `gemini-3.1-pro-preview`만 등록).
 
+## 리포트 유형 판정 점수 저장 `ali_report_type_score` (2026-11-24 확정·fip-llm-qa 구현, DB 미적용)
+
+- **목적**: 리포트 빌더가 질문마다 JEV로 매기는 리포트별 점수(`noul`, 0~1)를 남겨, 나중에 리포트 선택 임계값을 데이터로 정한다. 분석 전용 — webserver·fip-llm은 읽지도 쓰지도 않는다.
+- **판정 규칙(같은 작업에서 변경)**: 후보 조건 `noul > 0.75`(기존 0.65). 상수 `REPORT_TYPE_JEV_THRESHOLD = 0.75`. 닐슨 마진 `NIELSEN_REPORT_TYPE_TOP_MARGIN = 0.1` 유지(후보 최고점에서 0.1 넘게 낮으면 제외, 멤버스는 마진 없음).
+- **보완 선택(2026-11-25)**: `noul > 0.75`인 리포트가 하나도 없으면, `noul > 0.65`(`REPORT_TYPE_JEV_FALLBACK_THRESHOLD`)인 것 중 **최고점과 같은 리포트를 모두** 선택한다(소수 4자리 반올림 기준 동점, 마진 미적용). 모든 판정이 실패한 경우(`report_type_judge_failed`)는 보완하지 않는다.
+- **쓰는 곳**: `fip-llm-qa`의 `get_report_type_list_by_user_query_use_jev` 한 곳(멤버스 선행 실행·닐슨 직접 실행 모두 이 함수). 호출 1회 = 같은 `request_key`의 여러 행(판정한 모든 리포트, 탈락한 것 포함). 저장 실패는 로그만 남기고 리포트 선택을 막지 않는다.
+- **스키마** (질문 × 리포트 한 행):
+
+| 컬럼 | 형식 | 의미 |
+|---|---|---|
+| `id` | BIGINT AI PK | |
+| `rtime` | DATETIME | 기록 시각 |
+| `request_key` | CHAR(36) | 함수 호출 1회 식별(uuid) — `used` 갱신과 묶음 분석용 |
+| `user_id`, `conversation_id`, `chat_id`, `qa_schedule_id` | 모두 NULL 허용 | 호출부에서 알 수 있는 만큼만 |
+| `data_type` | VARCHAR(16) | `members` \| `nielsen` |
+| `user_query` | TEXT | 판정에 쓴 질문 |
+| `report_name` | VARCHAR(100) | `full_name` |
+| `score` | DECIMAL(5,4) | JEV noul, 판정 실패는 0 |
+| `threshold`, `top_margin` | DECIMAL(5,4) | 그때 적용한 값(멤버스 `top_margin`은 NULL) |
+| `selected` | TINYINT(1) | 임계값·마진 통과 여부(보완 선택은 0 — 임계값 분석 오염 방지) |
+| `selected_by` | VARCHAR(16) NULL | `threshold`(임계값 통과로 선택) \| `fallback`(보완 선택) \| NULL(미선택). 기존 테이블은 `ALTER TABLE ali_report_type_score ADD COLUMN selected_by VARCHAR(16) NULL AFTER selected` |
+| `used` | TINYINT(1) NULL | 최종 생성에 쓰였는지(체인·분할·사용자 수정 반영 뒤 갱신, 못 정하면 NULL) |
+
+- 인덱스: `(rtime)`, `(conversation_id, chat_id)`, `(report_name, score)`, `(request_key)`.
+- **구현 메모**: DDL은 `fip-llm-qa/sql/ali_report_type_score.sql`. `chat_id`·`qa_schedule_id`는 현재 NULL(호출 경로에서 못 얻음). `used`는 최종 목록 확정 뒤 `request_key`로 갱신 — 신상품 체인이 성과 리포트를 캘린더로 바꾸면 used=0, 체인이 뒤에 더하는 리포트는 점수 행이 없다. DDL 컬럼 타입(`user_id`·`conversation_id` 등)은 실제 `llm_*` 타입과 대조 전.
+- **DDL은 `queue-daemon`·webserver 어디서도 만들지 않는다.** 공유 DB 적용은 사용자 승인 뒤 수동(개인 스키마에서 먼저 시험).
+
+## 벡터 적재 결과 기록 `llm_vector_insert_log` (2026-11-27 · fip-llm 구현, DB 미적용)
+- fip-llm이 Ali 깨우기 끝의 `insertVectorStore` 1회당 1행 INSERT한다. 읽는 쪽은 아직 없음(운영 확인용). webserver·queue-daemon·fip-llm-qa 영향 없음.
+- **`llm_schedule.status`/`ready_for_qa` 동작은 바꾸지 않는다.** 적재가 일부 누락돼도 지금처럼 완료로 올라가고, 이 테이블과 Slack 알림으로만 남긴다.
+- 테이블이 없거나 INSERT가 실패하면 `fip-llm/log/vector_insert_<날짜>.jsonl`에 같은 내용을 한 줄 JSON으로 남긴다(적재 흐름에는 영향 없음).
+
+| 컬럼 | 타입 | 설명 |
+|---|---|---|
+| `seq` | BIGINT UNSIGNED PK AUTO | |
+| `schedule_id` | BIGINT NULL | `llm_schedule.seq` |
+| `report_id` | BIGINT | `report.seq` |
+| `data_type`, `report_type` | VARCHAR | |
+| `result` | VARCHAR(20) | `OK` \| `MISMATCH`(ES 건수≠성공 문서 수) \| `BATCH_FAILED`(실패 배치 있음, 최우선) \| `VERIFY_ERROR`(`es.count` 실패) |
+| `generated_count` | INT | 이번에 제출한 문서 수(원본+대화) |
+| `es_count` | INT NULL | 적재 후 ES 실제 건수(확인 실패 시 NULL) |
+| `raw_count` | INT | 제출 문서 중 원본 문서 수 |
+| `failed_batches` | INT | 최종 실패 배치 수 |
+| `retried_batches` | INT | 재시도 끝에 성공한 배치 수 |
+| `failed_detail` | TEXT | JSON(배치별 예외·status·메시지). 최대 4KB |
+| `retry_429_delta` | INT | 프로세스 전체 429 카운터의 적재 시작~종료 증가분. **동시 실행 시 다른 리포트 몫이 섞임** |
+| `workers`, `retry_setting` | INT | `VECTOR_INSERT_WORKERS`(기본 6), `VECTOR_INSERT_RETRY`(기본 0) |
+| `elapsed_sec` | DECIMAL(10,2) | 적재 소요 시간 |
+| `ctime` | DATETIME DEFAULT CURRENT_TIMESTAMP | |
+
+- 인덱스: `(report_id)`, `(schedule_id)`, `(ctime)`, `(result)`.
+- **구현 메모**: DDL은 `fip-llm/sql/llm_vector_insert_log.sql`. 공유 DB 적용은 사용자 승인 뒤 수동(개인 스키마에서 먼저 시험). 적용 후 1건 실기록으로 컬럼명 확인 필요.
+
 ## 건드리면 안 되는 값
 
 - `llm_schedule.status`/`llm_qa_schedule.status`의 0/1/2/99 의미, `ready_for_qa` 플래그 — webserver 진행률 표시와 fip-llm-qa 완료 판정이 의존.
@@ -223,6 +288,11 @@ fip-llm `report/members/cdh.py`가 `dm_cdh_01.chart_data`(Plotly JSON)와 `dm_cd
 - `require_param="property_segment"`, `require_param_property_list`(`[{value, label}]`), 응답 문장 `상품 속성은 {value}{으로|로} 한다.`, 닐슨 속성 별칭(PACKTYPE·SEGMENT·SUBTYPEA·SUBTYPEB) — fip-llm-qa(생성·해석)와 webserver(`llm_analysis.php` 선택 UI, `ali.js` 전송)가 의존. `value`는 기존 한글 속성 이름과 같아야 하며(설정·빌더가 사용), 목록 구조나 문장 형식을 바꾸면 두 곳 모두 수정.
 - 대화 `report_setting`의 `region_split`, `region_auto` 키와 닐슨 속성 규칙(세그멘테이션 이름만 관심그룹, 선택한 상품의 모든 값, 값 지정·속성 필터 미사용) — fip-llm-qa 내부(생성·복원)에서 쓰며, 키 이름을 바꾸면 `ReportSetting` 직렬화와 지연 등록(`deferred_nielsen`) 복원을 함께 수정.
 - 두 `fip_mysql_manager.py`(fip-llm, fip-llm-qa)는 별도 복사본이다. 같은 쿼리를 바꿀 때 양쪽 확인.
+
+## 카톡 알람 받기(사용자별 수신 설정, 웹서버 전용 · 2026-11-26)
+- `users.abot_kakao_notify tinyint(1) NOT NULL DEFAULT 1` — 1=답변 완료 알림톡을 받음(기본), 0=받지 않음. 웹서버가 A·Bot 입력창 위 「카톡 알람 받기」 버튼(`abot_mode/set_kakao_notify`)으로 바꾼다. 다른 프로젝트는 읽거나 쓰지 않는다.
+- 워커(`AbotAnswerNotice::run`)가 **발송 시점**에 이 값을 읽어 0이면 보내지 않는다(질문 뒤에 꺼도 반영, `notified_at`만 남김). 컬럼이 없으면 모두 받음으로 본다.
+- 전화번호가 없는 사용자는 버튼을 누르면 로그인 상태에서 번호를 등록(`abot_mode/register_kakao_phone`, 알림 수신 동의 포함)하고 설정이 켜진다.
 
 ## 원본 조회 도구 저장 표 (`vector_raw_lookup` · `vector_raw_head` · `vector_raw_row`)
 
@@ -235,10 +305,10 @@ fip-llm `report/members/cdh.py`가 `dm_cdh_01.chart_data`(Plotly JSON)와 `dm_cd
 - `vector_raw_head.column_notes`: `{row_json 키(DB 칸 이름): 화면 이름}`. 쓰는 쪽 fip-llm, 읽는 쪽 `raw_lookup.py`(합계 행 · 안내 문구의 지표 이름). 없거나 NULL 이면 판매액 · 판매량만 이름을 안다.
 - `vector_raw_row.group_code` · `pair_code`(2026-12-04): 상품 코드(`dm_*.target_display_c` · `comp_display_c`). `group_key`(= `target_group`, 내부 키)와 다를 수 있다. 닐슨 주요 지표는 `target_display_c` 가 비어 NULL 이고 `group_key` 가 13자리 코드다. 기존 표는 `fip-llm/sql/vector_raw_lookup_alter_261204.sql` 로 추가(농심 · LPOINT 적용함).
 
-## 근거 고르기용 관심그룹 이름 목록 `vector_focus_group` (2026-12-09 · vol02.2 · 설계 초안, DB 미적용)
+## 근거 고르기용 관심그룹 이름 목록 `vector_focus_group` (2026-12-09 · vol02.2 · 농심 · L.POINT DB 적용, 농심 실측 완료)
 
 - 목적: 상의하기 근거 고르기(vol02.2 설계안 3장 ①)가 질문 속 상품 이름을 그 리포트의 관심그룹 이름과 맞춰 보려면 리포트별 (번호, 이름) 목록이 필요하다. 리포트 설정(`report.settings`)의 `target`에는 속성 · SKU 목록 리포트의 이름이 없다(ETL이 결과 컬럼으로 만듦). 그래서 깨우기 엔진이 가공 청크를 만들 때 쓴 값을 그대로 저장한다.
-- 정의: `fip-llm/sql/vector_focus_group.sql`(구현 때 작성). 농심(`nongshim`) · LPOINT(`lpoint`) DB 에 사람이 만든다(엔진 · 웹은 표를 만들지 않음). 공유 DB 적용은 사용자 승인 뒤 수동.
+- 정의: `fip-llm/sql/vector_focus_group.sql`. 농심(`nongshim`) · LPOINT(`lpoint`) DB 에 사람이 만든다(엔진 · 웹은 표를 만들지 않음). **적용 상태(2026-12-09): 농심 DB 적용 · 엔진 · 질문 쪽 배포 · 설정 켬(실측 — 주요 지표 · 취급률 · Gain & Loss · 닐슨 신상품 성과 비교 · CDH 리포트, 근거 고르기 시간 0.7 ~ 1.6초). L.POINT 는 2026-12-09 사용자가 농심과 동일하게 반영함(표 · 배포 · 설정 — 실측 로그는 아직 없음)**(반영 순서 · 확인 항목은 `docs/기능 요구 사항/백터고도화/전달용_벡터적재고도화_vol02.2_261204/06_LPOINT_반영_체크리스트_261209.md`).
 
 | 컬럼 | 타입 | 설명 |
 |---|---|---|
@@ -250,7 +320,7 @@ fip-llm `report/members/cdh.py`가 `dm_cdh_01.chart_data`(Plotly JSON)와 `dm_cd
 
 - PK `(report_id, wake_seq, group_no)`, 인덱스 `(report_id)`.
 - 쓰는 쪽: fip-llm. 원본 행 저장(`raw_lookup_store`)과 같은 자리(ES 적재 뒤 · 완료 표시 전)에서 가공 청크를 만들 때 모은 (번호, 이름, 코드)를 저장. 스위치 `FOCUS_GROUP_STORE`(기본 꺼짐, 꺼짐이면 쿼리 없음). 다시 깨우면 그 리포트의 옛 행을 지우고 새로 넣는다. 저장 실패 · 표 없음은 깨우기 실패가 아니다(예외를 밖으로 올리지 않음).
-- 읽는 쪽: fip-llm-qa 근거 고르기(`focus_target.py`, 스위치 `FOCUS_CONTEXT_ENABLED`). 판정은 `llm_schedule.status = 2 AND ready_for_qa = 1 AND seq = wake_seq`일 때만 쓴다. 목록이 없거나 어긋나면 지금 동작으로 간다(로그 `fallback=no_groups`).
-- 머리 줄이 없는 유형(신상품 캘린더 · 신상품 성과 비교 · 중복 구매 · 재구매 · Loyalty · Loyalty 고객 유형 · 신상품 성과 분해 · CDH)은 번호 · 이름을 모을 수 없어 이 표에 넣지 않는다(설계안 2-2의 표 행 경로).
+- 읽는 쪽: fip-llm-qa 근거 고르기(`focus_target.py` · `focus_context.py`, 스위치 `FOCUS_CONTEXT_ENABLED`; 화면 Q&A `ALI1` 은 대상 아님 — 상의하기 `ALI2` · `ALI3` 리포트별 분석만). 판정은 `llm_schedule.status = 2 AND ready_for_qa = 1 AND seq = wake_seq`일 때만 쓴다. 목록이 없거나 어긋나면 지금 동작으로 간다(로그 `fallback=no_groups`).
+- 머리 줄이 없는 유형(신상품 캘린더 · 신상품 성과 비교 · 중복 구매 · 재구매 · Loyalty · Loyalty 고객 유형 · 신상품 성과 분해 · CDH): 엔진이 표의 이름 칸(머리글에 '관심그룹'이 들어 있되 key · 코드 · 번호 칸 제외)에서 이름을 읽어 **표 순서 번호 `10001`~(`TABLE_NO_BASE` = 10000)** 로 저장한다. 머리 줄 가공 청크가 하나도 없는 유형(신상품 성과 비교)은 가공 청크 대신 **원본 표 청크**(`raw_data_for_vector`, 행마다 머리글 + 한 행)의 이름 칸에서 읽는다(2026-12-09 `fip-llm` `27a0bf6`). 머리 줄이 있는 유형은 번호 `1`~ 만 저장하고 표 이름은 이미 있는 이름이 아닐 때만 `10001`~ 로 더한다. 번호 `10001`~ 은 순서 번호일 뿐 판매액 순위가 아니므로 읽는 쪽은 경쟁 대상 순위로 쓰지 않는다. 같은 이름이 번호 둘에 들어갈 수 있다(같은 이름 · 다른 상품 코드 — 읽는 쪽은 이름으로 조회).
 - 지우는 쪽(제안, webserver — 이 작업 범위 밖): `delete_vector_raw_store()`와 같은 경로(깨우기 삭제 · 취소, 마이페이지 리포트 · 폴더 삭제, 리포트 삭제, 1년 보존 정리)에서 이 표도 지워야 한다. 표가 없으면 건너뛴다. webserver 반영 전에는 행이 남지만 `wake_seq` 판정으로 읽히지 않는다.
 - `관심그룹_번호` 기준은 유형마다 다르다(대부분 판매액 큰 순, 일부는 고객 수 큰 순). 이 표는 번호를 그대로 저장할 뿐 기준을 정하지 않는다.
